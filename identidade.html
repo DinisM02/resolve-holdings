@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidade Resolve Holdings</title>
+<meta name="claude:search" content="Manual de identidade visual da Resolve Holdings: conceito do símbolo, variações do logotipo, área de proteção, paleta de cores com códigos, tipografia, usos incorretos e aplicações como cartão de visita e ícone. Brand guidelines em estilo ficha técnica azul cobalto.">
+<link rel="icon" href="logo/resolve-icone-app.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  brand manual: exact, calm, reference-like
+   IDEA   an engineering datasheet for the mark: drawn parts, measured spaces, codes you can copy
+   PICTURE the mark large on a measured grid, the three parts named
+   COLOUR cobalt #1240e0 title strip, white panels, ink, pale zones, orange only on the forward step
+   TYPE   Space Grotesk + Inter
+   LAYOUT cobalt strip with mark + section links; then one sheet per topic, panels in a grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mut:light-dark(#4a5163,#9aa3bb);--pale:light-dark(#eef2ff,#121833);--line:light-dark(#d5dbec,#262e4a);--co:#1240e0;--coT:light-dark(#1240e0,#7d97ff);--sig:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);max-width:64ch;margin-top:12px;font-size:17px}
+.top{background:var(--co);color:#fff}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.top h1{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.03em}
+.top .lead{color:#dfe6ff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:99px;padding:8px 14px;font-size:14px}
+.toc a:hover{background:#ffffff1f}
+.big{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:10% 10%;border:1px solid #ffffff40}
+.big svg{position:absolute;inset:0;width:100%;height:100%}
+.sec{border-top:1px solid var(--line)}
+.g{display:grid;gap:16px;margin-top:32px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pn{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pv{min-height:200px;display:grid;place-items:center;padding:28px}
+.cap{padding:14px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.cap b{color:var(--ink);display:block;font-size:15px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:64px;height:64px;flex:none}
+.logo span{font:700 40px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.logo small{display:block;font:500 18px/1.3 Inter,sans-serif;letter-spacing:0;margin-top:4px}
+.parts{display:grid;gap:14px;margin-top:24px}
+.parts div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}
+.parts i{width:26px;height:26px;border-radius:4px;background:#fff}
+.parts div:nth-child(3) i{background:var(--sig)}
+.parts p{color:#dfe6ff;font-size:15px}
+.parts b{color:#fff}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.sw .c{height:130px;display:flex;align-items:flex-end;padding:14px;font:600 18px "Space Grotesk",sans-serif}
+.sw .d{padding:14px 16px;font-size:14px;display:grid;gap:4px}
+.sw .d span{color:var(--mut)}
+.cp{justify-self:start;font:600 14px Inter,sans-serif;background:var(--pale);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer;margin-top:6px}
+.cp:focus-visible,.toc a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.ratio{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:28px}
+.rl{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.ty{border:1px solid var(--line);border-radius:10px;padding:28px}
+.ty .s{font-size:clamp(48px,7vw,88px);line-height:1;letter-spacing:-.03em}
+.ty p.m{color:var(--mut);font-size:14px;margin-top:14px}
+.scale{margin-top:24px;display:grid;gap:10px}
+.scale div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.scale span{font-size:13px;color:var(--mut);white-space:nowrap}
+.no .pv{position:relative}
+.no .pv::after{content:"";position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:#d92d20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 9l10 10M19 9 9 19' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.card{width:min(100%,340px);aspect-ratio:85/55;border-radius:8px;box-shadow:0 1px 2px #0002,0 8px 24px #0b0d1220;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.card.f{background:var(--co);color:#fff;justify-content:center;align-items:center}
+.card.b{background:#fff;color:#0b0d12;font-size:13px;line-height:1.5}
+.card.b b{font:600 17px "Space Grotesk",sans-serif;display:block}
+.card.b em{font-style:normal;color:#1240e0}
+.app{width:120px;height:120px}
+.files{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.files th,.files td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.files th{font-size:14px;color:var(--mut);font-weight:500}
+.files code{font-size:14px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+a.back{color:var(--coT);font-weight:600}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g2,.g4{grid-template-columns:minmax(0,1fr)}.logo span{font-size:32px}.logo svg{width:52px;height:52px}.scale div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 100 100"><rect x="10" y="10" width="24" height="80" rx="3" fill="currentColor"/><path d="M40 10H58A22 22 0 0 1 58 54H40Z" fill="currentColor"/><path d="M40 60H63L90 90H67Z" style="fill:var(--a,#ff5a1f)"/></symbol>
+</defs></svg>
+
+<section class="band top"><div class="in tg">
+<div>
+<h1>Identidade visual Resolve Holdings</h1>
+<p class="lead">Regras de uso do símbolo, do logotipo, das cores e das fontes. Siga este guia em tudo que levar o nome da empresa: site, documentos, redes sociais, fachadas e uniformes.</p>
+<div class="parts">
+<div><i></i><p><b>Base.</b> A haste vertical: infraestrutura sólida em que o cliente pode confiar.</p></div>
+<div><i></i><p><b>Solução.</b> O arco: o sistema certo, encaixado no problema real.</p></div>
+<div><i></i><p><b>Avanço.</b> A perna em laranja: o passo à frente que a empresa dá depois de resolver.</p></div>
+</div>
+<nav class="toc" aria-label="Seções"><a href="#logo">Logotipo</a><a href="#espaco">Proteção</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#erros">Usos incorretos</a><a href="#aplic">Aplicações</a><a href="#arquivos">Arquivos</a></nav>
+</div>
+<div class="big" role="img" aria-label="Símbolo R desenhado sobre grade de 10 por 10 módulos">
+<svg viewBox="0 0 100 100"><g fill="none" stroke="#ffffff80" stroke-width=".4" stroke-dasharray="1.5 1.5"><circle cx="58" cy="32" r="22"/><path d="M40 60 67 90M63 60 90 90"/></g><use href="#mk" style="color:#fff"/></svg>
+</div>
+</div></section>
+
+<section class="band" id="logo"><div class="in">
+<h2>Logotipo</h2>
+<p class="lead">O símbolo é um R construído com três peças separadas por um vão de 6% da altura. O nome vem em Space Grotesk Bold, com "Holdings" em Inter Medium na linha de baixo.</p>
+<div class="g g2">
+<div class="pn"><div class="pv" style="background:#fff;color:#0b0d12"><div class="logo"><svg style="color:#1240e0"><use href="#mk"/></svg><span>Resolve<small style="color:#1240e0">Holdings</small></span></div></div><div class="cap"><b>Principal</b>Fundos claros. Primeira escolha sempre que possível.</div></div>
+<div class="pn"><div class="pv" style="background:#1240e0;color:#fff"><div class="logo"><svg style="color:#fff"><use href="#mk"/></svg><span>Resolve<small style="color:#c9d5ff">Holdings</small></span></div></div><div class="cap"><b>Negativo</b>Sobre o azul cobalto ou fotos escuras.</div></div>
+<div class="pn"><div class="pv" style="background:#fff;color:#0b0d12"><div class="logo"><svg style="color:#0b0d12;--a:#0b0d12"><use href="#mk"/></svg><span>Resolve<small>Holdings</small></span></div></div><div class="cap"><b>Monocromático</b>Carimbos, fax, gravação a laser e impressão em uma cor.</div></div>
+<div class="pn"><div class="pv" style="background:#eef2ff"><svg class="app" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1240e0"/><svg x="20" y="20" width="60" height="60" style="color:#fff"><use href="#mk"/></svg></svg></div><div class="cap"><b>Símbolo e ícone</b>Avatar de redes sociais, favicon e ícone de aplicativo.</div></div>
+</div>
+</div></section>
+
+<section class="band sec" id="espaco"><div class="in">
+<h2>Área de proteção e tamanho mínimo</h2>
+<p class="lead">Mantenha livre ao redor do logotipo um espaço igual à largura da haste do R (x). Nenhum texto ou imagem entra nessa área.</p>
+<div class="g g2">
+<div class="pn"><div class="pv" style="background:var(--pale)">
+<svg viewBox="-40 -40 410 180" style="width:100%;max-width:440px" aria-label="Logotipo com margem de proteção x em volta" role="img">
+<rect x="-24" y="-14" width="378" height="128" fill="none" stroke="#ff5a1f" stroke-dasharray="4 3"/>
+<g transform="translate(0 0)" style="color:#1240e0"><use href="#mk" width="100" height="100"/></g>
+<text x="118" y="58" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="48" fill="currentColor" style="fill:var(--ink)">Resolve</text>
+<text x="120" y="88" font-family="Inter,sans-serif" font-weight="500" font-size="22" fill="#1240e0">Holdings</text>
+<g fill="#ff5a1f" stroke="#ff5a1f" font-family="Inter,sans-serif" font-size="13"><path d="M10 -4H34M10 -8V0M34 -8V0" fill="none"/><text x="18" y="-9" stroke="none">x</text><path d="M-24 50H0M-24 46V54M0 46V54" fill="none"/><text x="-16" y="44" stroke="none">x</text></g>
+</svg></div><div class="cap"><b>Proteção = x</b>x é a largura da haste vertical do símbolo.</div></div>
+<div class="pn"><div class="pv" style="background:var(--pale);gap:24px;grid-auto-flow:column;align-items:end">
+<div style="text-align:center"><div class="logo" style="gap:6px"><svg style="width:24px;height:24px;color:#1240e0"><use href="#mk"/></svg><span style="font-size:15px">Resolve<small style="font-size:7px;color:#1240e0">Holdings</small></span></div><p style="font-size:13px;color:var(--mut);margin-top:8px">Logo: 30 mm / 120 px</p></div>
+<div style="text-align:center"><svg style="width:16px;height:16px;color:#1240e0"><use href="#mk"/></svg><p style="font-size:13px;color:var(--mut);margin-top:8px">Símbolo: 6 mm / 16 px</p></div>
+</div><div class="cap"><b>Tamanho mínimo</b>Abaixo disso, use só o símbolo.</div></div>
+</div>
+</div></section>
+
+<section class="band sec" id="cores"><div class="in">
+<h2>Cores</h2>
+<p class="lead">O azul cobalto domina, o branco dá respiro, o grafite escreve. O laranja é a cor do avanço: use em botões de ação e destaques, nunca em grandes áreas.</p>
+<div class="ratio" aria-hidden="true"><span style="flex:45;background:#1240e0"></span><span style="flex:30;background:#fff;border:1px solid var(--line)"></span><span style="flex:15;background:#0b0d12"></span><span style="flex:7;background:#eef2ff"></span><span style="flex:3;background:#ff5a1f"></span></div>
+<div class="rl"><span>Proporção de uso aproximada: cobalto 45%, branco 30%, grafite 15%, gelo 7%, laranja 3%</span></div>
+<div class="g g4" id="sw"></div>
+</div></section>
+
+<section class="band sec" id="tipo"><div class="in">
+<h2>Tipografia</h2>
+<p class="lead">Duas famílias gratuitas do Google Fonts. Space Grotesk para títulos e marca; Inter para textos, interfaces e documentos.</p>
+<div class="g g2">
+<div class="ty"><div class="s" style="font-family:'Space Grotesk';font-weight:700">Aa Rr</div><h3 style="margin-top:16px">Space Grotesk</h3><p class="m">Títulos, números de destaque, logotipo. Pesos 500, 600 e 700.</p></div>
+<div class="ty"><div class="s" style="font-family:Inter;font-weight:500">Aa Rr</div><h3 style="margin-top:16px">Inter</h3><p class="m">Texto corrido, botões, formulários, relatórios. Pesos 400, 500 e 600.</p></div>
+</div>
+<div class="scale">
+<div><span>Título 48 / 700</span><b style="font:700 clamp(28px,4vw,48px)/1.05 'Space Grotesk';letter-spacing:-.02em">Tecnologia que resolve</b></div>
+<div><span>Subtítulo 22 / 600</span><b style="font:600 22px/1.2 'Space Grotesk'">Desenvolvimento de software</b></div>
+<div><span>Texto 16 / 400</span><p>Projetamos, construímos e mantemos os sistemas de que a sua empresa depende.</p></div>
+<div><span>Legenda 13 / 500</span><p style="font-size:13px;font-weight:500;color:var(--mut)">Atualizado em dezembro de 2026</p></div>
+</div>
+</div></section>
+
+<section class="band sec" id="erros"><div class="in">
+<h2>Usos incorretos</h2>
+<p class="lead">O logotipo só é reconhecido se for sempre igual. Não altere suas peças, cores ou proporções.</p>
+<div class="g g4 no">
+<div class="pn"><div class="pv"><div class="logo" style="transform:scaleX(1.5)"><svg style="width:44px;height:44px;color:#1240e0"><use href="#mk"/></svg></div></div><div class="cap"><b>Não distorça</b>Redimensione sempre em proporção.</div></div>
+<div class="pn"><div class="pv"><svg style="width:64px;height:64px;color:#16a34a;--a:#9333ea"><use href="#mk"/></svg></div><div class="cap"><b>Não troque as cores</b>Use só as versões deste guia.</div></div>
+<div class="pn"><div class="pv"><svg style="width:64px;height:64px;color:#1240e0;transform:rotate(-18deg)"><use href="#mk"/></svg></div><div class="cap"><b>Não gire</b>O símbolo fica sempre na vertical.</div></div>
+<div class="pn"><div class="pv" style="background:linear-gradient(135deg,#7aa7ff,#ffb38a)"><svg style="width:64px;height:64px;color:#1240e0"><use href="#mk"/></svg></div><div class="cap"><b>Sem fundo confuso</b>Use fundo liso ou a versão negativa.</div></div>
+</div>
+</div></section>
+
+<section class="band sec" id="aplic"><div class="in">
+<h2>Aplicações</h2>
+<div class="g g3">
+<div class="pn"><div class="pv" style="background:var(--pale)"><div class="card f"><div class="logo"><svg style="color:#fff;width:48px;height:48px"><use href="#mk"/></svg><span style="font-size:30px">Resolve<small style="font-size:14px;color:#c9d5ff">Holdings</small></span></div></div></div><div class="cap"><b>Cartão de visita, frente</b>85 × 55 mm, azul cobalto.</div></div>
+<div class="pn"><div class="pv" style="background:var(--pale)"><div class="card b"><div><b>Nome Sobrenome</b><em>Diretor de Tecnologia</em></div><div>contato@resolveholdings.com<br>+00 000 000 000<br>resolveholdings.com</div><svg style="width:22px;height:22px;color:#1240e0;align-self:flex-end;margin-top:-22px"><use href="#mk"/></svg></div></div><div class="cap"><b>Cartão de visita, verso</b>Dados de exemplo.</div></div>
+<div class="pn"><div class="pv" style="background:var(--pale)"><div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:14px;width:100%;max-width:300px"><p>Atenciosamente,</p><p style="margin-top:12px;font:600 16px 'Space Grotesk'">Nome Sobrenome</p><p style="color:var(--mut)">Gerente de Projetos</p><div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:2px solid #1240e0"><svg style="width:22px;height:22px;color:#1240e0"><use href="#mk"/></svg><b style="font-family:'Space Grotesk'">Resolve Holdings</b></div></div></div><div class="cap"><b>Assinatura de e-mail</b>Símbolo com o nome em uma linha.</div></div>
+</div>
+</div></section>
+
+<section class="band sec" id="arquivos"><div class="in">
+<h2>Arquivos do logotipo</h2>
+<p class="lead">Arquivos vetoriais (SVG) na pasta <code>logo/</code>. Antes de enviar para gráfica, abra no Illustrator, Inkscape ou Figma e converta o texto em contornos.</p>
+<div class="scroll"><table class="files"><thead><tr><th>Arquivo</th><th>Uso</th></tr></thead><tbody>
+<tr><td><code>resolve-logo-horizontal.svg</code></td><td>Logo principal em fundo claro</td></tr>
+<tr><td><code>resolve-logo-negativo.svg</code></td><td>Logo sobre fundo azul</td></tr>
+<tr><td><code>resolve-marca.svg</code></td><td>Símbolo colorido</td></tr>
+<tr><td><code>resolve-marca-mono.svg</code></td><td>Símbolo em uma cor</td></tr>
+<tr><td><code>resolve-icone-app.svg</code></td><td>Favicon, avatar e ícone de aplicativo</td></tr>
+</tbody></table></div>
+<p style="margin-top:28px"><a class="back" href="index.html">Ver o site da Resolve Holdings</a></p>
+</div></section>
+
+<script>
+{
+const cs=[['Azul cobalto','#1240E0','18, 64, 224','Cor principal: marca, faixas, títulos',1],['Laranja avanço','#FF5A1F','255, 90, 31','Botões de ação e destaques pontuais',1],['Grafite','#0B0D12','11, 13, 18','Textos e versão monocromática',1],['Gelo','#EEF2FF','238, 242, 255','Fundos de seção e painéis',0]];
+document.getElementById('sw').innerHTML=cs.map(c=>`<div class="sw"><div class="c" style="background:${c[1]};color:${c[4]?'#fff':'#0b0d12'}">${c[0]}</div><div class="d"><b>HEX ${c[1]}</b><span>RGB ${c[2]}</span><span>${c[3]}</span><button class="cp" type="button" data-h="${c[1]}">Copiar ${c[1]}</button></div></div>`).join('');
+document.getElementById('sw').addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const h=b.dataset.h;
+navigator.clipboard.writeText(h).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar '+h,1500)}).catch(()=>{b.textContent=h+' (copie manualmente)'})});
+}
+</script>
+</body>
+</html>
