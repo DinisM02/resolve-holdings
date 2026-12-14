@@ -17,5 +17,6 @@ O estilo está em `css/site.css` e o comportamento (menu, escolha de soluções,
 ## Marca
 
 - `logo/`: logótipo em SVG
+- `logo/servicos/`: ícones dos serviços, com os mesmos desenhos de `tools/build.js`
 - `logo/png/`: as mesmas versões em PNG
 - Manual de identidade em `.pptx` e `.pdf`
