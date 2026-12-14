@@ -1,11 +1,21 @@
 # Resolve Holdings
 
-Site institucional e identidade visual da Resolve Holdings.
+Site do grupo e identidade visual da Resolve Holdings, dona da [Fiscora](https://fiscora.cloud) e da [CloudHost](https://cloudhosthere.com).
 
-- `index.html`: site
-- `identidade.html`: manual de identidade visual
-- `logo/`: logotipo em SVG (horizontal, negativo, monocromático, símbolo, ícone)
-- `logo/png/`: as mesmas versões em PNG, em vários tamanhos, com fundo transparente
-- `Resolve Holdings - Manual de identidade visual.pptx` e `.pdf`: manual para impressão e apresentação
+## Alterar o site
 
-Site estático em HTML e CSS, sem etapa de build. Hospedado no GitHub Pages a partir do branch `main`.
+As páginas são geradas a partir de um só ficheiro, para o cabeçalho e o rodapé serem iguais em todas:
+
+1. Edite os textos em `tools/build.js` (não edite os `.html` gerados).
+2. Corra `node tools/build.js`. Não é preciso instalar nada além do Node.
+3. Faça commit e push para `main`. O GitHub Pages publica sozinho.
+
+O estilo está em `css/site.css` e o comportamento (menu, escolha de soluções, formulário) em `js/site.js`. O número de WhatsApp aparece em `tools/build.js` e em `js/site.js`.
+
+`identidade.html` é a excepção: edita-se directamente.
+
+## Marca
+
+- `logo/`: logótipo em SVG
+- `logo/png/`: as mesmas versões em PNG
+- Manual de identidade em `.pptx` e `.pdf`
