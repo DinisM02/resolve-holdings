@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dinism02.github.io/resolve-holdings/sitemap.xml

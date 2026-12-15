@@ -25,6 +25,13 @@ $$('[data-pop] li').forEach((li,i)=>li.style.setProperty('--i',i));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 $$('.rv,[data-pop]').forEach(el=>io.observe(el));
 
+// Barra "Nesta página": marca a secção que está à vista
+const sub=$$('.sub a');
+if(sub.length){
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;sub.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','location');a.parentElement.scrollTo({left:a.offsetLeft-60,behavior:calm?'auto':'smooth'})}else a.removeAttribute('aria-current')})}}),{rootMargin:'-35% 0px -60% 0px'});
+  sub.forEach(a=>{const t=document.getElementById(a.hash.slice(1));if(t)so.observe(t)});
+}
+
 const heroR=$('.hero .hr3d'),pil=$('[data-pillars]'),pli=pil?[...pil.querySelectorAll('li')]:[];
 let tick=false;
 const frame=()=>{
