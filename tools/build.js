@@ -41,9 +41,8 @@ servidores:'Servidores num centro de dados, com luzes azuis',
 facturas:'Contabilista a emitir facturas no portátil'};
 // Se a fotografia ainda não existir, usa a captura da Fiscora ou uma peça da marca
 const ph=(k,cls='',eager=false)=>{const lz=eager?' fetchpriority="high"':' loading="lazy"';
-if(fs.existsSync(path.join(OUT,'img/fotos',k+'.webp')))return `<img class="ph ${cls}" src="img/fotos/${k}.webp" width="1344" height="768" alt="${FOTO[k]}"${lz}>`;
-if(k==='facturas')return `<img class="ph ${cls}" src="img/fiscora.webp" width="1400" height="708" alt="Página inicial da Fiscora"${lz}>`;
-return `<span class="ph alt ${cls}" aria-hidden="true"><img src="img/3d/peca-avanco.webp" alt=""${lz}></span>`;};
+if(fs.existsSync(path.join(OUT,'img/fotos',k+'.webp')))return `<img class="ph ${cls}" src="img/fotos/${k}.webp" srcset="img/fotos/${k}-720.webp 720w, img/fotos/${k}.webp 1344w" sizes="(max-width:700px) 92vw, (max-width:1000px) 60vw, 45vw" width="1344" height="768" alt="${FOTO[k]}"${lz}>`;
+return `<span class="ph alt ${k} ${cls}" aria-hidden="true"><img src="img/3d/${k==='facturas'?'peca-arco':'peca-avanco'}.webp" alt=""${lz}></span>`;};
 const SHF='<img class="shot" src="img/fiscora.webp" width="1400" height="708" loading="lazy" alt="Página inicial da Fiscora">';
 const SHC='<img class="shot" src="img/cloudhost.webp" width="1400" height="708" loading="lazy" alt="Página inicial da CloudHost">';
 
@@ -124,7 +123,7 @@ ${BRAND}
 </main>
 <a class="fab" href="${WA}" aria-label="Falar connosco no WhatsApp">${WAI}<span>WhatsApp</span></a>
 <footer class="ft aur dk"><div class="in">
-<div class="fta"><p class="fq">Tem um problema para resolver?</p>${go('contacto.html','Falar connosco','lg')}</div>
+${body.includes('class="close')?'':`<div class="fta"><p class="fq">Tem um problema para resolver?</p>${go('contacto.html','Falar connosco','lg')}</div>`}
 <div class="fg">
 <div>${BRAND}<p class="fs">Software, servidores e consultoria para empresas moçambicanas.</p></div>
 <div><h2>Navegar</h2><ul>${NAV.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
@@ -181,6 +180,10 @@ ${door('servicos.html#consultoria','consultoria','Serviço','Consultoria','Uma o
 ${door('fiscora.html','facturas','Produto','Fiscora','Facturação, vendas, restaurante, stock e entregas.')}
 ${door('cloudhost.html','servidores','Produto','CloudHost','Servidores e domínios pagos em metical.')}
 </div></div></section>
+<section class="nums aur dk"><div class="in">
+<p class="eb">Em números</p>
+<ul>${[[12,'','módulos na Fiscora, da factura à folha de pagamento'],[5,'','facturas por mês grátis, no plano gratuito da Fiscora'],[13,'US$ ','por mês: o VPS mais barato da CloudHost, pago em metical'],[2,'','carteiras móveis aceites: M-Pesa e e-Mola']].map(([n,pre,t])=>`<li class="rv"><b>${pre}<span data-count="${n}">${n}</span></b><p>${t}</p></li>`).join('')}</ul>
+</div></section>
 <section class="sect lt soft"><div class="in">
 ${head('Para quem','Feito para negócios como o seu','A Fiscora já traz o que estes negócios usam todos os dias.')}
 ${usoCards()}
@@ -199,7 +202,7 @@ ${reveal('O nosso símbolo é um <em>R</em> feito de três peças. Uma é a base
 </div></div></section>
 <section class="sect lt"><div class="in">
 ${head('Como trabalhamos','Um pedido chega. A sua equipa sabe o que acontece a seguir.','Desenhamos a solução com quem a vai usar.')}
-${cards([['Ouvimos primeiro','Pedimos a quem faz o trabalho que nos mostre como trabalha e onde perde tempo.'],['Proposta por escrito','Antes de começar, recebe o que será feito, o prazo e o preço.'],['Vê o trabalho a crescer','Mostramos versões a funcionar pelo caminho, para corrigir cedo o que falta.'],['Experimenta antes de pagar','Nos produtos, comece pelos planos de entrada e cresça quando fizer sentido.']])}
+${cards([['Ouvimos primeiro','Pedimos a quem faz o trabalho que nos mostre como trabalha e onde perde tempo.'],['Proposta por escrito','Antes de começar, recebe o que será feito, o prazo e o preço.'],['Vê o trabalho a crescer','Mostramos versões a funcionar pelo caminho, para corrigir cedo o que falta.'],['Experimenta antes de pagar','Nos produtos, comece pelos planos de entrada e cresça quando fizer sentido.']],'steps')}
 </div></section>
 <section class="sect lt soft" id="perguntas"><div class="in split">
 ${head('Perguntas frequentes','Respostas rápidas','Não encontra a sua? Escreva-nos no WhatsApp.')}
@@ -221,7 +224,7 @@ ${rows([['Escolher sistemas','Comparamos as opções e dizemos se vale a pena co
 </div></section>
 <section class="sect lt" id="processo"><div class="in">
 ${head('Processo','Como corre um projecto')}
-${cards([['Conversa','Explica-nos o problema, quem vai usar e o que já existe.'],['Proposta','Recebe por escrito o que será feito, o prazo e o preço.'],['Desenvolvimento','Vê versões a funcionar pelo caminho e vai dando a sua opinião.']],'c3')}
+${cards([['Conversa','Explica-nos o problema, quem vai usar e o que já existe.'],['Proposta','Recebe por escrito o que será feito, o prazo e o preço.'],['Desenvolvimento','Vê versões a funcionar pelo caminho e vai dando a sua opinião.']],'c3 steps')}
 </div></section>
 <section class="sect dk aur" id="trabalho"><div class="in">
 ${head('Trabalho feito','Feito por nós','A Fiscora e a CloudHost são produtos do grupo. Estão online e pode experimentá-los.')}
@@ -285,9 +288,11 @@ ${rows([['Domínios','.com a US$ 16, .org a US$ 18 e .net a US$ 19 por ano.'],['
 ${hero('Soluções','Soluções','O que a sua empresa precisa de resolver?','Marque as opções e indicamos o produto ou serviço certo.','',R3D('hr3d sm'))}
 <section class="sect lt"><div class="in">
 <div class="pick" id="pick">
-<fieldset><legend>Preciso de</legend>
-${[['f','Emitir facturas com IVA',1],['f','Controlar o stock'],['f','Registar vendas ao balcão e fechar a caixa'],['f','Gerir mesas, comandas e cozinha'],['f','Receber pedidos por WhatsApp ou QR'],['f','Organizar entregas com estafetas'],['f','Pagar salários da equipa'],['f','Saber quem me deve'],['c','Registar um domínio',1],['c','Ter um site em WordPress'],['c','Alojar um sistema ou uma aplicação'],['c','Pagar servidores em metical'],['s','Um site feito à medida'],['s','Uma aplicação móvel'],['s','Um sistema próprio para a minha empresa'],['s','Ligar sistemas que já uso'],['k','Ajuda para decidir que tecnologia usar']].map((o,i)=>`<label class="opt" for="o${i}"><input type="checkbox" id="o${i}" data-p="${o[0]}" value="${o[1]}"${o[2]?' checked':''}><span>${o[1]}</span></label>`).join('\n')}
-</fieldset>
+<div class="grps"><p class="pq">Marque tudo o que precisa:</p>
+${(()=>{const O=[['f','Emitir facturas com IVA',1],['f','Controlar o stock'],['f','Registar vendas ao balcão e fechar a caixa'],['f','Gerir mesas, comandas e cozinha'],['f','Receber pedidos por WhatsApp ou QR'],['f','Organizar entregas com estafetas'],['f','Pagar salários da equipa'],['f','Saber quem me deve'],['c','Registar um domínio',1],['c','Ter um site em WordPress'],['c','Alojar um sistema ou uma aplicação'],['c','Pagar servidores em metical'],['s','Um site feito à medida'],['s','Uma aplicação móvel'],['s','Um sistema próprio para a minha empresa'],['s','Ligar sistemas que já uso'],['k','Ajuda para decidir que tecnologia usar']];
+const G=[['f','Facturação, vendas e gestão'],['c','Internet e servidores'],['s','Software feito à medida'],['k','Ainda a decidir']];
+return G.map(([g,l])=>`<fieldset class="grp"><legend>${l}</legend><div class="opts">${O.map((o,i)=>o[0]!==g?'':`<label class="opt" for="o${i}"><input type="checkbox" id="o${i}" data-p="${o[0]}" value="${o[1]}"${o[2]?' checked':''}><span>${o[1]}</span></label>`).join('')}</div></fieldset>`).join('\n')})()}
+</div>
 <div class="res aur dk" aria-live="polite"><p class="eb">Recomendação</p><h2 id="r-t">Fiscora + CloudHost</h2><p id="r-d">A Fiscora trata da facturação e a CloudHost dos domínios e servidores.</p><div class="acts"><a class="go" id="r-w" href="${WA}"><span>Pedir por WhatsApp</span><i>${AR}</i></a><a class="lnk" id="r-l" href="fiscora.html" hidden>Conhecer a Fiscora</a></div></div>
 </div></div></section>
 <section class="sect lt soft"><div class="in">
@@ -302,12 +307,18 @@ ${head('Exemplos','Por tipo de negócio')}
 </tbody></table></div></div></section>${cta('Não encontrou o que procura?','Descreva o problema e dizemos se temos resposta para ele.',go('contacto.html','Enviar mensagem','lg'))}`},
 
 {file:'sobre.html',name:'Sobre',title:'Sobre a Resolve Holdings | Grupo de tecnologia moçambicano',desc:'A Resolve Holdings é o grupo de tecnologia por trás da Fiscora e da CloudHost. Também desenvolve software à medida e presta consultoria a empresas moçambicanas.',body:`
-${hero('Sobre','Sobre','O grupo por trás da Fiscora e da CloudHost','Cada marca mantém o seu nome, o seu site e a sua função. Com o nome Resolve, desenvolvemos software à medida e prestamos consultoria.','',photoHero('consultoria'))}
+${hero('Sobre','Sobre','O grupo por trás da Fiscora e da CloudHost','Cada marca mantém o seu nome, o seu site e a sua função. Com o nome Resolve, desenvolvemos software à medida e prestamos consultoria.','',R3D('hr3d sm'))}
 ${reveal('Muitas ferramentas de gestão e de alojamento são pensadas para outros mercados: em inglês, cobradas em dólares e pagas com cartão. As nossas partem da realidade <em>moçambicana</em>. A Fiscora factura em metical e com IVA. A CloudHost recebe por M-Pesa e e-Mola.')}
 <section class="sect lt"><div class="in split">
 ${head('Princípios','Como trabalhamos')}
 ${rows([['Preço à vista','Os planos dos produtos estão publicados. Nos projectos à medida, recebe uma proposta escrita antes de começar.'],['Experimentar antes de pagar','A Fiscora tem um plano gratuito.'],['Contacto directo','Fala connosco por WhatsApp ou chamada, em português.'],['Só o que precisa','Pode usar um produto, os dois ou apenas contratar um serviço.']])}
 </div></section>
+<section class="sect lt soft" id="marcas"><div class="in">
+${head('As marcas','Duas plataformas, um grupo','Cada uma com o seu site. Ambas com a assinatura “Uma empresa Resolve Holdings”.')}
+<div class="work">
+<a class="rv" href="fiscora.html">${SHF}<h3>Fiscora</h3><p>Facturação, vendas, restaurante, stock e entregas.</p></a>
+<a class="rv" href="cloudhost.html">${SHC}<h3>CloudHost</h3><p>Servidores, domínios e certificados, pagos em metical.</p></a>
+</div></div></section>
 <section class="sect dk aur" id="parcerias"><div class="in split">
 ${head('Parcerias','Trabalhar connosco','A Fiscora tem um programa para afiliados e revendedores. Se é contabilista, consultor ou agência e quer levar os nossos produtos aos seus clientes, fale connosco.')}
 <div class="acts">${go('contacto.html#parcerias','Propor parceria','lg')}<a class="lnk" href="identidade.html">Ver a identidade visual</a></div>

@@ -25,6 +25,15 @@ $$('[data-pop] li').forEach((li,i)=>li.style.setProperty('--i',i));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 $$('.rv,[data-pop]').forEach(el=>io.observe(el));
 
+// Números que contam até ao valor quando aparecem
+const cnt=$$('[data-count]');
+if(cnt.length&&!calm){
+  cnt.forEach(el=>el.textContent='0');
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.count,t0=performance.now();
+    const step=t=>{const k=clamp((t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  cnt.forEach(el=>co.observe(el));
+}
+
 // Barra "Nesta página": marca a secção que está à vista
 const sub=$$('.sub a');
 if(sub.length){
@@ -44,7 +53,7 @@ const frame=()=>{
   if(calm)return;
   if(heroR)heroR.style.setProperty('--sp',clamp(scrollY/vh*.9).toFixed(3));
   for(const p of rtx){
-    const r=p.getBoundingClientRect(),k=clamp((vh*.82-r.top)/(r.height+vh*.35));
+    const r=p.getBoundingClientRect(),k=clamp((vh*.92-r.top)/(r.height+vh*.12));
     const n=Math.round(k*p._w.length);p._w.forEach((w,i)=>w.classList.toggle('on',i<n));
   }
   if(pil){

@@ -128,7 +128,7 @@ img{max-width:100%;height:auto;display:block}
 }
 
 /* frase que escurece com o scroll */
-.stmt{padding:clamp(120px,22vh,240px) var(--pad);min-height:90svh;display:flex;align-items:center}
+.stmt{padding:clamp(96px,16vh,180px) var(--pad);display:flex;align-items:center}
 .stmt>.in{width:100%}
 .rtx{font:500 clamp(28px,3.6vw,52px)/1.24 "Space Grotesk",sans-serif;letter-spacing:-.025em;text-align:center;max-width:26ch;margin-inline:auto;text-wrap:pretty}
 .rtx em{font-style:normal;color:var(--co)}
@@ -187,7 +187,7 @@ img{max-width:100%;height:auto;display:block}
 .js .pilt li.on{opacity:1;transform:none;pointer-events:auto}
 .pilt li:nth-child(3) h2{color:var(--sig)}
 
-.close{padding:clamp(120px,20vh,220px) var(--pad);text-align:center}
+.close{padding:clamp(96px,16vh,180px) var(--pad);text-align:center}
 .close .rtx.big{font-size:clamp(32px,4.4vw,64px);max-width:22ch}
 .close .lead{margin:28px auto 0}
 .close .acts{justify-content:center}
@@ -362,6 +362,49 @@ html:has(.sub){scroll-padding-top:calc(var(--hdh) + 80px)}
 .chip{font-size:13px;padding:9px 12px 9px 9px}.chip b{width:24px;height:24px}
 .hph .r3d.mini{width:38%;left:-4%;bottom:-6%}
 .facts ul{justify-content:flex-start;gap:10px 22px}
+}
+/* ---- números ---- */
+.nums{padding:clamp(64px,8vw,110px) var(--pad)}
+.nums ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nums li{border-top:1px solid rgba(255,255,255,.3);padding-top:22px}
+.nums b{display:block;font:600 clamp(52px,6vw,88px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nums li:nth-child(2) b{color:#ff8a5c}
+.nums p{margin-top:12px;color:#d6ddff;max-width:28ch}
+.cards.steps li{min-height:0}
+.cards.steps .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ice);margin:0 0 26px;padding:0}
+.cards.steps h3{margin-top:0}
+.ph.alt.facturas{background:radial-gradient(60% 70% at 70% 20%,rgba(236,0,65,.75),transparent 70%),radial-gradient(50% 60% at 15% 100%,rgba(255,90,31,.55),transparent 70%),#140409}
+.lt .work p{color:var(--mut)}
+.lt .work .shot{border-color:var(--line);box-shadow:0 30px 60px -36px rgba(18,64,224,.45)}
+.pq{font:600 24px/1.2 "Space Grotesk",sans-serif;margin-bottom:22px}
+.grp{margin-bottom:26px}
+.grp legend{font:600 14px/1.3 Inter,sans-serif;color:var(--co);padding:0 0 10px;letter-spacing:.02em;text-transform:uppercase}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts .opt{margin:0}
+@media(max-width:1000px){
+.nums ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+.res{position:sticky;top:auto;bottom:12px;z-index:5;box-shadow:0 20px 40px -12px rgba(7,11,46,.6)}
+.pick{gap:24px}
+}
+@media(max-width:700px){
+.opts{grid-template-columns:minmax(0,1fr)}
+.res{padding:18px 20px;gap:6px}
+.res .eb{margin-bottom:4px}
+.res h2{font-size:24px}
+.res #r-d{display:none}
+.res .acts{margin-top:6px}
+.res .go span{min-height:44px}.res .go i{width:44px}
+body:has(.pick) .fab{display:none}
+}
+@media(max-width:700px){
+.scroll table,.scroll tbody,.scroll tr,.scroll th,.scroll td{display:block}
+.scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll tbody tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px;margin-bottom:12px}
+.scroll tbody th{border:0;padding:0 0 8px}
+.scroll td{border:0;padding:6px 0;font-size:16px}
+.scroll td::before{display:block;font-size:13px;font-weight:600;color:var(--co)}
+.scroll td:nth-of-type(1)::before{content:"Na Fiscora"}
+.scroll td:nth-of-type(2)::before{content:"Na CloudHost ou à medida"}
 }
 @media(prefers-reduced-motion:reduce){
 .js .rv,.js [data-pop] li{opacity:1;transform:none;transition:none}
