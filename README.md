@@ -14,6 +14,8 @@ O estilo está em `css/site.css` e o comportamento (menu, escolha de soluções,
 
 `identidade.html` é a excepção: edita-se directamente.
 
+As imagens 3D do símbolo (`img/3d/`) e a imagem de partilha (`img/partilha.png`) são geradas por `tools/imagens.js`. Só é preciso correr de novo se mudar o símbolo ou as cores: `npm i --no-save sharp` e depois `node tools/imagens.js`.
+
 ## Marca
 
 - `logo/`: logótipo em SVG

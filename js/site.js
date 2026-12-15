@@ -1,15 +1,59 @@
 {
 const WA='https://wa.me/351963926487?text=';
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-const btn=$('.mbtn'),nav=$('.nav');
-btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Fechar':'Menu'});
+// Menu em ecrã inteiro
+const hd=$('.hd'),mb=$('.mb'),ov=$('#menu');
+const setMenu=o=>{ov.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);if(o)setTimeout(()=>ov.querySelector('a').focus(),60)};
+mb.addEventListener('click',()=>setMenu(!ov.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open')){setMenu(false);mb.focus()}});
+ov.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+
+// Frases que escurecem palavra a palavra
+const rtx=$$('[data-reveal]');
+for(const p of rtx){
+  const walk=n=>{for(const c of [...n.childNodes]){
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});c.replaceWith(f)}
+    else walk(c)}};
+  walk(p);p._w=[...p.querySelectorAll('.w')];
+}
+
+// Aparecer ao entrar no ecrã
+$$('[data-pop] li').forEach((li,i)=>li.style.setProperty('--i',i));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+$$('.rv,[data-pop]').forEach(el=>io.observe(el));
+
+const heroR=$('.hero .hr3d'),pil=$('[data-pillars]'),pli=pil?[...pil.querySelectorAll('li')]:[];
+let tick=false;
+const frame=()=>{
+  tick=false;
+  const vh=innerHeight;
+  hd.classList.toggle('sc',scrollY>8);
+  // cor do cabeçalho conforme a faixa que está por baixo
+  const under=document.elementsFromPoint(innerWidth/2,38).find(el=>!el.closest('.hd')&&el.closest('.dk,.lt'));
+  if(under)hd.dataset.tone=under.closest('.dk,.lt').classList.contains('lt')?'lt':'dk';
+  if(calm)return;
+  if(heroR)heroR.style.setProperty('--sp',clamp(scrollY/vh*.9).toFixed(3));
+  for(const p of rtx){
+    const r=p.getBoundingClientRect(),k=clamp((vh*.82-r.top)/(r.height+vh*.35));
+    const n=Math.round(k*p._w.length);p._w.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  if(pil){
+    const r=pil.getBoundingClientRect(),k=clamp(-r.top/(r.height-vh)),on=Math.min(2,Math.floor(k*3));
+    if(pil.dataset.on!=String(on)){pil.dataset.on=on;pli.forEach((li,i)=>li.classList.toggle('on',i===on))}
+  }
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);
+frame();
 
 // Soluções: recomenda o produto ou serviço conforme as necessidades marcadas
 const pick=$('#pick');
 if(pick){
   const P={
-    f:['Fiscora','A Fiscora trata da facturação e da gestão. Pode experimentar no plano gratuito, com 5 facturas por mês.','fiscora.html','Conhecer a Fiscora'],
+    f:['Fiscora','A Fiscora trata da facturação, das vendas, do restaurante, das entregas e da gestão. Pode experimentar no plano gratuito.','fiscora.html','Conhecer a Fiscora'],
     c:['CloudHost','A CloudHost trata dos domínios e servidores, com pagamento por M-Pesa ou e-Mola.','cloudhost.html','Conhecer a CloudHost'],
     s:['Software à medida','Desenvolvemos o que é específico da sua empresa. Começa por uma conversa e uma proposta escrita.','servicos.html#software','Ver os serviços'],
     k:['Consultoria','Na consultoria ajudamos a comparar opções antes de investir.','servicos.html#consultoria','Ver a consultoria']
