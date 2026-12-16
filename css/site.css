@@ -126,6 +126,9 @@ img{max-width:100%;height:auto;display:block}
 .slot.md{width:clamp(120px,14vw,200px);aspect-ratio:1}
 .slot.sm{width:clamp(84px,8vw,120px);aspect-ratio:1;margin:0 auto 28px}
 .slot.xs{width:72px;aspect-ratio:1;margin:0 auto 18px}
+/* paragens invisíveis (data-o="0"): o R apaga-se antes de um trecho longo e só reaparece no destino */
+.slot.st{position:absolute;left:50%;width:100px;aspect-ratio:1;translate:-50% 0}
+.slot.st.top{top:0}.slot.st.bot{bottom:0}
 .trav{display:none}
 .js .trav{display:block;position:fixed;left:0;top:0;width:100px;height:100px;z-index:4;pointer-events:none;will-change:transform,width,height;opacity:0}
 .trav .r3d{width:100%;max-width:none}
@@ -146,6 +149,7 @@ img{max-width:100%;height:auto;display:block}
 .hs{display:grid}
 .hero.fis{--a1:rgba(236,0,65,.55);--a2:rgba(255,90,31,.45);--a3:#1a0610;--b:#0b0709}
 .hero.chh{--a1:rgba(255,77,28,.6);--a2:rgba(61,107,255,.55);--a3:#2a1406;--b:#120a06}
+.hero.jfh{--a1:rgba(42,111,106,.8);--a2:rgba(232,196,99,.42);--a3:#0b2629;--b:#061719}
 .hshot{position:relative;perspective:1600px}
 .hshot .shot{transform:rotateY(-12deg) rotateX(4deg);box-shadow:0 40px 80px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18)}
 .slot.corner{position:absolute;width:30%;aspect-ratio:1;left:-10%;bottom:-18%}
@@ -285,6 +289,8 @@ img{max-width:100%;height:auto;display:block}
 .work .shot{border:1px solid rgba(255,255,255,.2);transition:transform .4s}
 .lt .work .shot{border-color:var(--line)}
 .work a:hover .shot{transform:translateY(-6px)}
+.work.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.work.c3 h3{font-size:24px}
 .work h3{margin-top:22px;font-size:28px}
 .work p{color:#d6ddff;margin-top:6px}
 .lt .work p{color:var(--mut)}
@@ -296,6 +302,25 @@ img{max-width:100%;height:auto;display:block}
 .plan li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
 .plan.hot{background:var(--co);color:#fff}
 .plan.hot .pr small{color:#d6ddff}.plan.hot li{border-color:rgba(255,255,255,.25)}
+
+/* JurisFlow: ecrãs reais em moldura, alternando de lado */
+.shw{border-top:1px solid var(--ink)}
+.shr{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px clamp(40px,5vw,80px);align-items:center;padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--line)}
+.shr:nth-child(even) .shi{order:-1}
+.sht .eb{color:var(--co)}
+.sht h3{font-size:clamp(30px,3.2vw,48px);line-height:1.05;letter-spacing:-.03em}
+.sht>p:not(.eb){color:var(--mut);margin-top:18px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips li{border:1px solid var(--line);padding:5px 12px;font-size:14px}
+.shi{background:linear-gradient(160deg,#eef3f1,#dfe8e4);border:1px solid var(--line);padding:clamp(14px,2.4vw,32px);display:grid;gap:12px}
+.shi img{width:100%;height:auto;box-shadow:0 18px 40px -18px rgba(6,23,25,.45)}
+.shi .cr{box-shadow:0 8px 20px -10px rgba(6,23,25,.4)}
+/* painel da página inicial com o produto sobre o brilho */
+.jfa{position:relative}
+.pv .jfa{--a1:rgba(42,111,106,.85);--a2:rgba(232,196,99,.4);--a3:#0b2629;--b:#061719}
+.jfa .d{width:84%;height:auto;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.jfa .m{position:absolute;width:19%;right:5%;bottom:calc(50% - 26%);box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
+.pn:hover .pv .jfa{transform:scale(1.03)}
 
 /* perguntas frequentes */
 .faq{border-top:1px solid var(--ink)}
@@ -444,10 +469,12 @@ tbody th{font:500 19px/1.4 "Space Grotesk",sans-serif}
 .tg{height:auto}
 .tg .pin{position:static;height:auto;padding:100px var(--pad)}
 .js .tg li{opacity:1;transform:none}
+.shr{grid-template-columns:minmax(0,1fr)}
+.shr:nth-child(even) .shi{order:0}
 }
 @media(max-width:700px){
 .go.out{display:none}
-.grid,.grid.c3,.plans,.plans.six,.work,.rows li,.usos,.nums ul,.fg,.edr,.mg{grid-template-columns:minmax(0,1fr)}
+.grid,.grid.c3,.plans,.plans.six,.work,.work.c3,.rows li,.usos,.nums ul,.fg,.edr,.mg{grid-template-columns:minmax(0,1fr)}
 .steps li{min-height:0}
 .steps h3{margin-top:28px}
 .ovi{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "c" "a";padding-bottom:36px;min-height:100svh;align-content:start}

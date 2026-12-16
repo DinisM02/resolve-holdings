@@ -117,6 +117,7 @@ if(pick){
   const P={
     f:['Fiscora','A Fiscora trata da facturação, das vendas, do restaurante, das entregas e da gestão. Pode experimentar no plano gratuito.','fiscora.html','Conhecer a Fiscora'],
     c:['CloudHost','A CloudHost trata dos domínios e servidores, com pagamento por M-Pesa ou e-Mola.','cloudhost.html','Conhecer a CloudHost'],
+    j:['JurisFlow','O JurisFlow junta processos, prazos, horas, honorários e documentos do escritório. Começa por uma demonstração.','jurisflow.html','Conhecer o JurisFlow'],
     s:['Software à medida','Desenvolvemos o que é específico da sua empresa. Começa por uma conversa e uma proposta escrita.','servicos.html#software','Ver os serviços'],
     k:['Consultoria','Na consultoria ajudamos a comparar opções antes de investir.','servicos.html#consultoria','Ver a consultoria']
   };
@@ -139,7 +140,7 @@ if(pick){
 // Contacto: prepara a mensagem e abre o WhatsApp
 const form=$('#cf');
 if(form){
-  const map={fiscora:'Fiscora',cloudhost:'CloudHost',software:'Desenvolvimento de software',consultoria:'Consultoria',parcerias:'Parcerias'};
+  const map={fiscora:'Fiscora',cloudhost:'CloudHost',jurisflow:'JurisFlow',software:'Desenvolvimento de software',consultoria:'Consultoria',parcerias:'Parcerias'};
   const sync=()=>{const v=map[location.hash.slice(1)];if(v){const b=form.querySelector(`input[name=assunto][value="${v}"]`);if(b)b.checked=true}};
   sync();
   addEventListener('hashchange',sync);
