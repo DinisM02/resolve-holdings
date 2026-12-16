@@ -307,16 +307,34 @@ img{max-width:100%;height:auto;display:block}
 .faq details p{padding:0 0 24px;color:var(--mut);max-width:60ch}
 
 /* faixa com o texto a passar */
-.meet{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.meet{padding:clamp(80px,10vw,140px) 0;overflow:hidden;position:relative}
+/* paragem invisível: o R apaga-se aqui e não passa por cima do retrato */
+.meet>.slot.mt{position:absolute;left:50%;bottom:0;width:120px;aspect-ratio:1;translate:-50% 0}
 .mq{display:flex;white-space:nowrap;font:500 clamp(70px,13vw,200px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.14);margin-bottom:clamp(40px,6vh,72px)}
 .mq span{flex:none;padding-right:.3em}
 @media(prefers-reduced-motion:no-preference){.mq span{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}}
-.mg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:32px 56px;align-items:end;padding-inline:var(--pad)}
-.mquote{font:400 clamp(24px,2.4vw,34px)/1.3 "Space Grotesk",sans-serif;letter-spacing:-.02em;max-width:22ch}
+/* conheça-nos: retrato do fundador à esquerda, citação e contactos à direita */
+.mg{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px clamp(40px,7vw,120px);padding-inline:var(--pad)}
+.fnd{display:grid;gap:14px;align-content:start}
+.fnd a{display:block}
+.fdi{width:100%;aspect-ratio:4/5;object-fit:cover;background:#1a2160;filter:grayscale(1) contrast(1.06);transition:filter .8s}
+.fnd:hover .fdi,.fnd a:focus-visible .fdi{filter:none}
+.fnd figcaption{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:16px;font-weight:500}
+.fnd figcaption span+span{color:#c9d3ff;font-weight:400}
+.mside{display:grid;align-content:space-between;justify-items:end;text-align:right;gap:56px}
+.mquote blockquote{margin:0;max-width:21ch;font:400 clamp(24px,2.4vw,34px)/1.3 "Space Grotesk",sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.nw{white-space:nowrap}
+.mquote figcaption{margin-top:18px;font-size:15px;color:#c9d3ff}
+.mct{display:grid;justify-items:end;gap:32px}
 .meet dl{display:grid;gap:16px}
 .meet dt{font-size:14px;color:#c9d3ff}
 .meet dd{font-size:20px}
 .meet dd a{text-decoration:none}
+/* sobre: a equipa, com o retrato ao centro */
+.tmi{display:grid;justify-items:center;text-align:center;gap:clamp(36px,4vw,56px);padding-inline:var(--pad)}
+.fnd.big{width:min(100%,440px)}
+.fnd.big figcaption{justify-content:center;font-weight:400;color:#dfe5ff}
+.tmb{display:grid;gap:20px;max-width:58ch;font:400 clamp(19px,1.6vw,23px)/1.5 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:#dfe5ff}
 
 /* soluções */
 .pick{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:start}
@@ -401,8 +419,7 @@ tbody th{font:500 19px/1.4 "Space Grotesk",sans-serif}
 .res{position:sticky;top:auto;bottom:12px;z-index:5;box-shadow:0 20px 40px -12px rgba(7,11,46,.6)}
 .pilv .r3d{max-width:300px}
 .js .pilt ol{min-height:300px}
-.mg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.mg .mquote{grid-column:1/-1}
+.mg{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
 .edr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .edr .edi{grid-column:1/-1;order:0}
 .edr.flip .edi{order:0}
@@ -442,6 +459,9 @@ tbody th{font:500 19px/1.4 "Space Grotesk",sans-serif}
 .res #r-d{display:none}
 .res .acts{margin-top:6px}
 .res .go span{min-height:44px}.res .go i{width:44px}
+.fnd:not(.big){max-width:440px}
+.mside,.mct{justify-items:start;text-align:left}
+.mside{gap:40px}
 .band{grid-template-columns:70px minmax(0,1fr);min-height:0}
 .band .bk{width:64px;height:64px}
 .scroll table,.scroll tbody,.scroll tr,.scroll th,.scroll td{display:block}

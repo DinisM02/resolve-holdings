@@ -5,6 +5,8 @@ const SITE='https://dinism02.github.io/resolve-holdings/';
 const WA='https://wa.me/351963926487',WAT='+351 963 926 487',TEL='+258 86 915 4483',TELH='tel:+258869154483';
 const HOJE=new Date().toISOString().slice(0,10);
 const OUT=path.join(__dirname,'..');
+// ?v= muda quando o ficheiro muda, para o browser não misturar HTML novo com CSS antigo
+const V=f=>f+'?v='+require('crypto').createHash('sha1').update(fs.readFileSync(path.join(OUT,f))).digest('hex').slice(0,8);
 const MK='<svg viewBox="10 10 80 80" aria-hidden="true"><rect x="10" y="10" width="24" height="80" rx="3" fill="currentColor"/><path d="M40 10H58A22 22 0 0 1 58 54H40Z" fill="currentColor"/><path d="M40 60H63L90 90H67Z" fill="#ff5a1f"/></svg>';
 const BRAND=`<a class="brand" href="index.html" aria-label="Resolve Holdings, início">${MK}<span><b>Resolve</b><small>Holdings</small></span></a>`;
 const AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -51,6 +53,9 @@ facturas:'Contabilista a emitir facturas no portátil'};
 const ph=(k,cls='',eager=false)=>{const lz=eager?' fetchpriority="high"':' loading="lazy"';
 if(fs.existsSync(path.join(OUT,'img/fotos',k+'.webp')))return `<img class="ph ${cls}" src="img/fotos/${k}.webp" srcset="img/fotos/${k}-720.webp 720w, img/fotos/${k}.webp 1344w" sizes="(max-width:800px) 100vw, 50vw" width="1344" height="768" alt="${FOTO[k]}"${lz}>`;
 return `<span class="ph alt ${k} ${cls}" aria-hidden="true"><img src="img/3d/${k==='facturas'?'peca-arco':'peca-avanco'}.webp" alt=""${lz}></span>`;};
+// Fundador: retrato a preto e branco que ganha cor ao passar o rato
+const FUND={nome:'Dinis Matavele',cargo:'Fundador',img:'img/equipa/dinis-matavele'};
+const fundImg=(sizes='(max-width:700px) 90vw, 420px')=>`<img class="fdi" src="${FUND.img}.webp" srcset="${FUND.img}-400.webp 400w, ${FUND.img}.webp 640w" sizes="${sizes}" width="640" height="800" alt="Retrato de ${FUND.nome}, fundador da Resolve Holdings" loading="lazy">`;
 const SHF='<img class="shot" src="img/fiscora.webp" width="1400" height="708" loading="lazy" alt="Página inicial da Fiscora">';
 const SHC='<img class="shot" src="img/cloudhost.webp" width="1400" height="708" loading="lazy" alt="Página inicial da CloudHost">';
 
@@ -60,6 +65,7 @@ description:'Grupo de tecnologia moçambicano: software à medida, consultoria e
 areaServed:{'@type':'Country',name:'Moçambique'},knowsLanguage:'pt',
 contactPoint:[{'@type':'ContactPoint',telephone:'+258869154483',contactType:'customer service',areaServed:'MZ',availableLanguage:['Portuguese']},{'@type':'ContactPoint',telephone:'+351963926487',contactType:'sales',areaServed:'MZ',availableLanguage:['Portuguese']}],
 brand:[{'@type':'Brand',name:'Fiscora',url:'https://fiscora.cloud'},{'@type':'Brand',name:'CloudHost',url:'https://cloudhosthere.com'}],
+founder:{'@type':'Person','@id':SITE+'#fundador',name:FUND.nome,jobTitle:FUND.cargo,image:SITE+FUND.img+'.webp',url:SITE+'sobre.html#equipa',worksFor:{'@id':SITE+'#org'}},
 knowsAbout:['Desenvolvimento de software','Consultoria em tecnologia','Facturação','Servidores VPS','Domínios','Aplicações móveis','Sistemas de gestão']};
 const crumbs=(file,name)=>({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Início',item:SITE},...(file==='index.html'?[]:[{'@type':'ListItem',position:2,name,item:url(file)}])]});
 const FAQ=[
@@ -110,7 +116,7 @@ ${four?`<base href="${SITE}">`:`<link rel="canonical" href="${url(file)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="${V('css/site.css')}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -142,7 +148,7 @@ ${BRAND}
 <p class="giant" aria-hidden="true">RES<span>OLVE</span></p>
 <p class="fin"><span>© 2026 Resolve Holdings. Algumas fotografias são ilustrativas.</span><span>Feito em Moçambique</span></p>
 </div></footer>
-<script src="js/site.js"></script>
+<script src="${V('js/site.js')}"></script>
 </body>
 </html>
 `;};
@@ -223,10 +229,13 @@ ${steps(COMO,'Como trabalhamos')}
 ${head('Perguntas frequentes','Respostas rápidas')}
 ${faq(FAQ)}
 </div></section>
-<section class="meet aur dk">${marquee('Vamos resolver')}<div class="in mg">
-<p class="mquote">A tecnologia só ajuda quando quem a usa no dia-a-dia a percebe.</p>
-<dl><div><dt>WhatsApp</dt><dd><a href="${WA}">${WAT}</a></dd></div><div><dt>Chamadas</dt><dd><a href="${TELH}">${TEL}</a></dd></div></dl>
-${go('contacto.html','Falar connosco')}
+<section class="meet aur dk" id="fundador">${slot('mt',0,0,0)}<h2 class="sr">Conheça-nos</h2>${marquee('Conheça-nos')}<div class="in mg">
+<figure class="fnd rv"><a href="sobre.html#equipa" aria-label="Conhecer a equipa">${fundImg('(max-width:700px) 90vw, (max-width:1000px) 40vw, 420px')}</a><figcaption><span>${FUND.nome}</span><span>${FUND.cargo}</span></figcaption></figure>
+<div class="mside">
+<figure class="mquote rv"><blockquote><p>“A tecnologia só ajuda quando quem a usa no <span class="nw">dia-a-dia</span> a percebe.”</p></blockquote><figcaption>${FUND.nome}, fundador</figcaption></figure>
+<div class="mct rv"><dl><div><dt>WhatsApp</dt><dd><a href="${WA}">${WAT}</a></dd></div><div><dt>Chamadas</dt><dd><a href="${TELH}">${TEL}</a></dd></div></dl>
+${go('contacto.html','Falar connosco')}</div>
+</div>
 </div></section>
 ${close('Se pudesse deixar de fazer uma tarefa à mão amanhã, qual seria?','',go('contacto.html','Contar-nos','lg'))}`},
 
@@ -318,7 +327,7 @@ ${head('Exemplos','Por tipo de negócio')}
 <tr><th scope="row">Programador ou agência</th><td>Facturação aos clientes</td><td>VPS com acesso root e domínios dos projectos</td></tr>
 </tbody></table></div></div></section>${close('Não encontrou o que procura?','Descreva o problema e dizemos se temos resposta para ele.',go('contacto.html','Enviar mensagem','lg'))}`},
 
-{file:'sobre.html',name:'Sobre',title:'Sobre a Resolve Holdings | Grupo de tecnologia moçambicano',desc:'A Resolve Holdings é o grupo de tecnologia por trás da Fiscora e da CloudHost. Também desenvolve software à medida e presta consultoria a empresas moçambicanas.',body:`
+{file:'sobre.html',name:'Sobre',title:'Sobre a Resolve Holdings | Grupo de tecnologia moçambicano',desc:'A Resolve Holdings, fundada por Dinis Matavele, é o grupo de tecnologia moçambicano por trás da Fiscora e da CloudHost, com software à medida e consultoria.',body:`
 ${hero('Sobre a Resolve Holdings','Um grupo moçambicano para tirar a tecnologia do caminho.','')}
 ${reveal('Muitas ferramentas de gestão e de alojamento são pensadas para outros mercados: em inglês, cobradas em dólares e pagas com cartão. As nossas partem da realidade <em>moçambicana</em>.')}
 <section class="ed lt"><div class="in">
@@ -328,6 +337,11 @@ ${reveal('Muitas ferramentas de gestão e de alojamento são pensadas para outro
 </div></section>
 <section class="bands"><div class="in">
 ${[['Base','r-claro-base','A haste do R. Os servidores e domínios onde tudo corre: a CloudHost.'],['Solução','r-claro-arco','O arco. O sistema certo, encaixado no problema: a Fiscora ou um software à medida.'],['Avanço','r-avanco','A perna em laranja. O passo em frente que a sua empresa dá.']].map(([t,img,d])=>`<div class="band aur dk rv"><span class="bk"><img src="img/3d/${img}.webp" alt="" loading="lazy"></span><h2>${t}</h2><p>${d}</p></div>`).join('\n')}
+</div></section>
+<section class="meet team aur dk" id="equipa"><h2 class="sr">Conheça a equipa</h2>${marquee('Conheça a equipa')}<div class="in tmi">
+<figure class="fnd big rv">${fundImg()}<figcaption>${FUND.nome}, fundador da Resolve Holdings</figcaption></figure>
+<div class="tmb rv"><p>Fundou a Resolve Holdings, o grupo por trás da Fiscora e da CloudHost, para que as empresas moçambicanas tenham ferramentas digitais pensadas para a sua realidade: em português e pagas em metical.</p>
+<p>Na Resolve, trabalha com as equipas para perceber onde o trabalho emperra e criar ferramentas que tornam o dia-a-dia mais simples.</p></div>
 </div></section>
 <section class="sect lt" id="principios"><div class="in split">
 ${head('Princípios','Como trabalhamos')}
