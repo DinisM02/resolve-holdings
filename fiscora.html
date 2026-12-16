@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dinism02.github.io/resolve-holdings/#org","name":"Resolve Holdings","alternateName":"Resolve","url":"https://dinism02.github.io/resolve-holdings/","logo":"https://dinism02.github.io/resolve-holdings/logo/png/resolve-marca-512px.png","image":"https://dinism02.github.io/resolve-holdings/img/partilha.png","description":"Grupo de tecnologia moçambicano: software à medida, consultoria e as plataformas Fiscora e CloudHost.","areaServed":{"@type":"Country","name":"Moçambique"},"knowsLanguage":"pt","contactPoint":[{"@type":"ContactPoint","telephone":"+258869154483","contactType":"customer service","areaServed":"MZ","availableLanguage":["Portuguese"]},{"@type":"ContactPoint","telephone":"+351963926487","contactType":"sales","areaServed":"MZ","availableLanguage":["Portuguese"]}],"brand":[{"@type":"Brand","name":"Fiscora","url":"https://fiscora.cloud"},{"@type":"Brand","name":"CloudHost","url":"https://cloudhosthere.com"}],"knowsAbout":["Desenvolvimento de software","Consultoria em tecnologia","Facturação","Servidores VPS","Domínios","Aplicações móveis","Sistemas de gestão"]},{"@type":"WebSite","@id":"https://dinism02.github.io/resolve-holdings/#site","url":"https://dinism02.github.io/resolve-holdings/","name":"Resolve Holdings","inLanguage":"pt-MZ","publisher":{"@id":"https://dinism02.github.io/resolve-holdings/#org"}},{"@type":"WebPage","@id":"https://dinism02.github.io/resolve-holdings/fiscora.html#pagina","url":"https://dinism02.github.io/resolve-holdings/fiscora.html","name":"Fiscora: facturação, vendas e entregas | Resolve Holdings","description":"Facturação com IVA para Moçambique, com vendas ao balcão, restaurante, stock, entregas com estafetas e folha de pagamento. Tem plano gratuito.","inLanguage":"pt-MZ","isPartOf":{"@id":"https://dinism02.github.io/resolve-holdings/#site"},"about":{"@id":"https://dinism02.github.io/resolve-holdings/#org"},"primaryImageOfPage":"https://dinism02.github.io/resolve-holdings/img/partilha.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dinism02.github.io/resolve-holdings/"},{"@type":"ListItem","position":2,"name":"Fiscora","item":"https://dinism02.github.io/resolve-holdings/fiscora.html"}]},{"@type":"SoftwareApplication","name":"Fiscora","url":"https://fiscora.cloud","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt","publisher":{"@id":"https://dinism02.github.io/resolve-holdings/#org"},"description":"Facturação, vendas, restaurante, stock, entregas e folha de pagamento para empresas moçambicanas.","featureList":"Facturação, Vendas e POS, Restaurante, Pedidos e menu digital, Estafetas e entregas, Stock e catálogo, Clientes e CRM, Fecho e tesouraria, Relatórios e auditoria, Folha de pagamento, Dashboard, Configurações","offers":[{"@type":"Offer","name":"Gratuito","price":0,"priceCurrency":"MZN","url":"https://fiscora.cloud"},{"@type":"Offer","name":"Premium","price":1250,"priceCurrency":"MZN","url":"https://fiscora.cloud"},{"@type":"Offer","name":"Enterprise","price":15000,"priceCurrency":"MZN","url":"https://fiscora.cloud"}]}]}</script>
 <script>document.documentElement.classList.add('js')</script>
@@ -43,25 +43,30 @@
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 <header class="hd" data-tone="dk"><div class="bar">
 <a class="brand" href="index.html" aria-label="Resolve Holdings, início"><svg viewBox="10 10 80 80" aria-hidden="true"><rect x="10" y="10" width="24" height="80" rx="3" fill="currentColor"/><path d="M40 10H58A22 22 0 0 1 58 54H40Z" fill="currentColor"/><path d="M40 60H63L90 90H67Z" fill="#ff5a1f"/></svg><span><b>Resolve</b><small>Holdings</small></span></a>
-<nav class="dn" aria-label="Principal"><a href="servicos.html">Serviços</a><a href="fiscora.html" aria-current="page">Fiscora</a><a href="cloudhost.html">CloudHost</a><a href="solucoes.html">Soluções</a><a href="sobre.html">Sobre</a></nav>
-<div class="hr"><a class="go sm" href="contacto.html"><span>Falar connosco</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a>
-<button class="mb" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i><i></i></button></div>
+<div class="hr"><a class="go sm out" href="contacto.html"><span>Falar connosco</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir o menu</span><i></i><i></i><i></i></button></div>
+</div></header>
+<div class="ov" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="ovp"><div class="ovi">
+<div class="ovf"><img class="ph " src="img/fotos/equipa.webp" srcset="img/fotos/equipa-720.webp 720w, img/fotos/equipa.webp 1344w" sizes="(max-width:800px) 100vw, 50vw" width="1344" height="768" alt="Equipa a planear um projecto com notas autocolantes e um portátil" loading="lazy"></div>
+<nav aria-label="Principal"><ul><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="fiscora.html" aria-current="page">Fiscora</a></li><li><a href="cloudhost.html">CloudHost</a></li><li><a href="solucoes.html">Soluções</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+<div class="ovc"><p><span>WhatsApp</span><a href="https://wa.me/351963926487">+351 963 926 487</a></p><p><span>Chamadas</span><a href="tel:+258869154483">+258 86 915 4483</a></p></div>
+<div class="ova"><a class="go solid" href="contacto.html"><span>Falar connosco</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a><p class="hora" data-hora>Maputo</p></div>
+</div></div>
+<button class="ovb" type="button" tabindex="-1" aria-label="Fechar o menu"></button>
 </div>
-<nav class="ov" id="menu" aria-label="Menu"><div class="ovi">
-<ul><li><a href="index.html"><small>01</small>Início</a></li><li><a href="servicos.html"><small>02</small>Serviços</a></li><li><a href="fiscora.html" aria-current="page"><small>03</small>Fiscora</a></li><li><a href="cloudhost.html"><small>04</small>CloudHost</a></li><li><a href="solucoes.html"><small>05</small>Soluções</a></li><li><a href="sobre.html"><small>06</small>Sobre</a></li><li><a href="contacto.html"><small>07</small>Contacto</a></li></ul>
-<div class="ovc"><p>WhatsApp<br><a href="https://wa.me/351963926487">+351 963 926 487</a></p><p>Chamadas<br><a href="tel:+258869154483">+258 86 915 4483</a></p></div>
-</div></nav>
-</header>
+<div class="trav" aria-hidden="true"><div class="r3d " aria-hidden="true"><img src="img/3d/r-sombra.webp" alt="" class="l0"><img src="img/3d/r-claro-base.webp" alt="" class="l1"><img src="img/3d/r-claro-arco.webp" alt="" class="l2"><img src="img/3d/r-avanco.webp" alt="" class="l3"></div></div>
 <main id="conteudo">
 
 <section class="hero aur dk fis"><div class="in hg">
-<div class="ht"><nav class="bc" aria-label="Caminho"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Fiscora</span></nav><p class="eb">Produto · fiscora.cloud</p><h1>Fiscora: facturação, vendas e entregas</h1><p class="lead">Facture, venda ao balcão ou no restaurante, controle o stock, faça entregas com estafetas e acompanhe cobranças numa só plataforma.</p><div class="acts"><a class="go lg" href="https://fiscora.cloud"><span>Começar gratuitamente</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a><a class="lnk" href="contacto.html#fiscora">Pedir demonstração</a></div></div>
-<div class="hshot"><img class="shot" src="img/fiscora.webp" width="1400" height="708" loading="lazy" alt="Página inicial da Fiscora"></div>
+<div class="ht"><p class="eb">Produto · fiscora.cloud</p><h1>Fiscora: facturação, vendas e entregas</h1><p class="lead">Facture, venda ao balcão ou no restaurante, controle o stock, faça entregas com estafetas e acompanhe cobranças numa só plataforma.</p><div class="acts"><a class="go lg" href="https://fiscora.cloud"><span>Começar gratuitamente</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a><a class="lnk" href="contacto.html#fiscora">Pedir demonstração</a></div></div>
+<div class="hs"><div class="hshot"><img class="shot" src="img/fiscora.webp" width="1400" height="708" loading="lazy" alt="Página inicial da Fiscora"><div class="slot corner" data-slot data-rot="-10" data-sp="0.1" data-o="1" aria-hidden="true"></div></div></div>
 </div></section>
-<nav class="sub" aria-label="Nesta página"><div class="in"><span>Nesta página</span><a href="#modulos">Módulos</a><a href="#para-quem">Para quem</a><a href="#comecar">Começar</a><a href="#planos">Planos</a></div></nav>
+
+<section class="stmt aur lt"><div class="in"><div class="slot sm" data-slot data-rot="6" data-sp="0.15" data-o="1" aria-hidden="true"></div><p class="rtx" data-reveal>Do balcão à entrega, a Fiscora regista cada venda com <em>IVA</em>, actualiza o stock e mostra quem ainda tem contas por pagar.</p></div></section>
 <section class="sect lt" id="modulos"><div class="in">
 <div class="sh"><p class="eb">Módulos</p><h2>O que a Fiscora faz</h2><p class="lead">Os módulos disponíveis dependem do plano.</p></div>
-<ul class="cards c3 mods">
+<ul class="grid c3">
 <li class="rv"><span class="num">01</span><h3>Facturação</h3><p>Facturas, vendas a dinheiro, notas de crédito e fiados, com IVA e descontos.</p></li>
 <li class="rv"><span class="num">02</span><h3>Vendas e POS</h3><p>Caixa, vendas rápidas ao balcão e fundo de caixa.</p></li>
 <li class="rv"><span class="num">03</span><h3>Restaurante</h3><p>Mesas, comandas, cozinha e take-away.</p></li>
@@ -78,17 +83,12 @@
 </div></section>
 <section class="sect lt soft" id="para-quem"><div class="in">
 <div class="sh"><p class="eb">Para quem</p><h2>Do balcão à entrega</h2></div>
-<div class="usos"><a class="uso rv" href="https://fiscora.cloud"><img class="ph " src="img/fotos/loja.webp" srcset="img/fotos/loja-720.webp 720w, img/fotos/loja.webp 1344w" sizes="(max-width:700px) 92vw, (max-width:1000px) 60vw, 45vw" width="1344" height="768" alt="Dona de uma mercearia a registar uma venda num tablet ao balcão" loading="lazy"><h3>Lojas e mercearias</h3><p>Vendas rápidas ao balcão, stock com alertas e fecho de caixa no fim do dia.</p></a><a class="uso rv" href="https://fiscora.cloud"><img class="ph " src="img/fotos/restaurante.webp" srcset="img/fotos/restaurante-720.webp 720w, img/fotos/restaurante.webp 1344w" sizes="(max-width:700px) 92vw, (max-width:1000px) 60vw, 45vw" width="1344" height="768" alt="Empregado de restaurante a anotar um pedido no telemóvel" loading="lazy"><h3>Restaurantes e take-away</h3><p>Mesas, comandas, cozinha e pedidos por WhatsApp ou código QR.</p></a><a class="uso rv" href="https://fiscora.cloud"><span class="ph alt entregas " aria-hidden="true"><img src="img/3d/peca-avanco.webp" alt="" loading="lazy"></span><h3>Negócios com entregas</h3><p>Estafetas, zonas de entrega e acerto de contas no fim do turno.</p></a></div>
+<div class="usos"><a class="uso rv" href="https://fiscora.cloud"><img class="ph " src="img/fotos/loja.webp" srcset="img/fotos/loja-720.webp 720w, img/fotos/loja.webp 1344w" sizes="(max-width:800px) 100vw, 50vw" width="1344" height="768" alt="Dona de uma mercearia a registar uma venda num tablet ao balcão" loading="lazy"><h3>Lojas e mercearias</h3><p>Vendas rápidas ao balcão, stock com alertas e fecho de caixa no fim do dia.</p></a><a class="uso rv" href="https://fiscora.cloud"><img class="ph " src="img/fotos/restaurante.webp" srcset="img/fotos/restaurante-720.webp 720w, img/fotos/restaurante.webp 1344w" sizes="(max-width:800px) 100vw, 50vw" width="1344" height="768" alt="Empregado de restaurante a registar um pedido no telemóvel" loading="lazy"><h3>Restaurantes e take-away</h3><p>Mesas, comandas, cozinha e pedidos por WhatsApp ou código QR.</p></a><a class="uso rv" href="https://fiscora.cloud"><span class="ph alt entregas " aria-hidden="true"><img src="img/3d/peca-avanco.webp" alt="" loading="lazy"></span><h3>Negócios com entregas</h3><p>Estafetas, zonas de entrega e acerto de contas no fim do turno.</p></a></div>
 </div></section>
-<section class="sect lt" id="comecar"><div class="in split">
-<div><div class="sh"><p class="eb">Começar</p><h2>Da conta à cobrança em três passos</h2></div><span class="ph alt facturas side" aria-hidden="true"><img src="img/3d/peca-arco.webp" alt="" loading="lazy"></span></div>
-<ul class="rows">
-<li class="rv"><h3>1. Configure a empresa</h3><p>Dados fiscais, logótipo e métodos de pagamento.</p></li>
-<li class="rv"><h3>2. Emita a factura</h3><p>Cliente, itens, IVA, descontos e notas.</p></li>
-<li class="rv"><h3>3. Envie e acompanhe</h3><p>PDF ou email, registo do pagamento e estado da factura.</p></li>
-</ul>
-</div></section>
-<section class="sect lt soft" id="planos"><div class="in">
+
+<section class="story lt"><div class="in sg"><div class="slot sm" data-slot data-rot="4" data-sp="0.1" data-o="1" aria-hidden="true"></div><div><h2>Da conta à cobrança em três passos.</h2><p class="lead">Configure a empresa com os dados fiscais e o logótipo. Emita a factura com cliente, itens, IVA e descontos. Envie em PDF ou por email e acompanhe o pagamento.</p></div></div>
+<figure class="opn" data-open><img class="ph " src="img/fotos/loja.webp" srcset="img/fotos/loja-720.webp 720w, img/fotos/loja.webp 1344w" sizes="(max-width:800px) 100vw, 50vw" width="1344" height="768" alt="Dona de uma mercearia a registar uma venda num tablet ao balcão" loading="lazy"></figure></section>
+<section class="sect lt" id="planos"><div class="in">
 <div class="sh"><p class="eb">Planos</p><h2>Preços em meticais</h2></div>
 <div class="plans">
 <div class="plan rv"><h3>Gratuito</h3><p class="pr">0 <small>MTn/mês</small></p><ul><li>5 facturas por mês</li><li>1 utilizador</li><li>100 MB de armazenamento</li><li>Módulo de facturação</li></ul></div>
@@ -97,19 +97,17 @@
 </div>
 <p class="note">Preços publicados em fiscora.cloud em Dezembro de 2026. Confirme no site antes de aderir.</p>
 </div></section>
-<section class="close aur lt"><div class="in"><p class="rtx big" data-reveal>Experimente com as suas próprias facturas.</p><p class="lead">O plano gratuito permite emitir 5 facturas por mês.</p><div class="acts"><a class="go lg" href="https://fiscora.cloud"><span>Abrir fiscora.cloud</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a><a class="lnk" href="contacto.html#fiscora">Tirar dúvidas</a></div></div></section>
+<section class="close aur lt"><div class="in"><div class="slot sm" data-slot data-rot="-4" data-sp="0" data-o="1" aria-hidden="true"></div><p class="rtx big" data-reveal>Experimente com as suas próprias facturas.</p><p class="lead">O plano gratuito permite emitir 5 facturas por mês.</p><div class="acts"><a class="go lg" href="https://fiscora.cloud"><span>Abrir fiscora.cloud</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a><a class="lnk" href="contacto.html#fiscora">Tirar dúvidas</a></div></div></section>
 </main>
-<a class="fab" href="https://wa.me/351963926487" aria-label="Falar connosco no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
 <footer class="ft aur dk"><div class="in">
-
 <div class="fg">
-<div><a class="brand" href="index.html" aria-label="Resolve Holdings, início"><svg viewBox="10 10 80 80" aria-hidden="true"><rect x="10" y="10" width="24" height="80" rx="3" fill="currentColor"/><path d="M40 10H58A22 22 0 0 1 58 54H40Z" fill="currentColor"/><path d="M40 60H63L90 90H67Z" fill="#ff5a1f"/></svg><span><b>Resolve</b><small>Holdings</small></span></a><p class="fs">Software, servidores e consultoria para empresas moçambicanas.</p></div>
-<div><h2>Navegar</h2><ul><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="fiscora.html">Fiscora</a></li><li><a href="cloudhost.html">CloudHost</a></li><li><a href="solucoes.html">Soluções</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-<div><h2>Grupo</h2><ul><li><a href="https://fiscora.cloud">fiscora.cloud</a></li><li><a href="https://cloudhosthere.com">cloudhosthere.com</a></li><li><a href="sobre.html#parcerias">Parcerias</a></li><li><a href="identidade.html">Identidade visual</a></li></ul></div>
-<div><h2>Contacto</h2><ul><li><a href="https://wa.me/351963926487">WhatsApp<br>+351 963 926 487</a></li><li><a href="tel:+258869154483">Chamadas<br>+258 86 915 4483</a></li></ul></div>
+<nav aria-label="Rodapé"><ul><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="fiscora.html">Fiscora</a></li><li><a href="cloudhost.html">CloudHost</a></li><li><a href="solucoes.html">Soluções</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+<ul class="fgr"><li><a href="https://fiscora.cloud">fiscora.cloud</a></li><li><a href="https://cloudhosthere.com">cloudhosthere.com</a></li><li><a href="sobre.html#parcerias">Parcerias</a></li><li><a href="identidade.html">Identidade visual</a></li></ul>
+<div class="fq"><p>Tem uma tarefa que gostava de resolver?</p><a class="go " href="contacto.html"><span>Falar connosco</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a><p class="fc"><a href="https://wa.me/351963926487">WhatsApp +351 963 926 487</a><a href="tel:+258869154483">Chamadas +258 86 915 4483</a></p></div>
 </div>
-<p class="fin">© 2026 Resolve Holdings · Algumas fotografias são ilustrativas.</p>
-</div><p class="giant" aria-hidden="true">Resolve</p></footer>
+<p class="giant" aria-hidden="true">RES<span>OLVE</span></p>
+<p class="fin"><span>© 2026 Resolve Holdings. Algumas fotografias são ilustrativas.</span><span>Feito em Moçambique</span></p>
+</div></footer>
 <script src="js/site.js"></script>
 </body>
 </html>

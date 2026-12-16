@@ -3,13 +3,33 @@ const WA='https://wa.me/351963926487?text=';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t*t*(3-2*t);
 
-// Menu em ecrã inteiro
+// Menu: painel branco que desce do topo
 const hd=$('.hd'),mb=$('.mb'),ov=$('#menu');
-const setMenu=o=>{ov.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);if(o)setTimeout(()=>ov.querySelector('a').focus(),60)};
+const setMenu=o=>{
+  ov.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);
+  mb.querySelector('.sr').textContent=o?'Fechar o menu':'Abrir o menu';
+  document.body.classList.toggle('lock',o);
+  if(o)setTimeout(()=>ov.querySelector('nav a').focus(),120);
+};
 mb.addEventListener('click',()=>setMenu(!ov.classList.contains('open')));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open')){setMenu(false);mb.focus()}});
+ov.querySelector('.ovb').addEventListener('click',()=>setMenu(false));
 ov.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{
+  if(!ov.classList.contains('open'))return;
+  if(e.key==='Escape'){setMenu(false);mb.focus()}
+  if(e.key==='Tab'){ // manter o foco dentro do menu e do botão de fechar
+    const f=[mb,...ov.querySelectorAll('.ovp a')],i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+    else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+  }
+});
+// Hora de Maputo no menu
+const hora=$('[data-hora]');
+if(hora){const fmt=new Intl.DateTimeFormat('pt-PT',{timeZone:'Africa/Maputo',hour:'2-digit',minute:'2-digit'});
+  const tick=()=>hora.textContent='Maputo, '+fmt.format(new Date());tick();setInterval(tick,30000)}
 
 // Frases que escurecem palavra a palavra
 const rtx=$$('[data-reveal]');
@@ -21,11 +41,10 @@ for(const p of rtx){
 }
 
 // Aparecer ao entrar no ecrã
-$$('[data-pop] li').forEach((li,i)=>li.style.setProperty('--i',i));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-$$('.rv,[data-pop]').forEach(el=>io.observe(el));
+$$('.rv').forEach(el=>io.observe(el));
 
-// Números que contam até ao valor quando aparecem
+// Números que contam até ao valor
 const cnt=$$('[data-count]');
 if(cnt.length&&!calm){
   cnt.forEach(el=>el.textContent='0');
@@ -34,26 +53,51 @@ if(cnt.length&&!calm){
   cnt.forEach(el=>co.observe(el));
 }
 
-// Barra "Nesta página": marca a secção que está à vista
-const sub=$$('.sub a');
-if(sub.length){
-  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;sub.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','location');a.parentElement.scrollTo({left:a.offsetLeft-60,behavior:calm?'auto':'smooth'})}else a.removeAttribute('aria-current')})}}),{rootMargin:'-35% 0px -60% 0px'});
-  sub.forEach(a=>{const t=document.getElementById(a.hash.slice(1));if(t)so.observe(t)});
-}
+// O R que viaja entre os lugares marcados (.slot)
+const trav=$('.trav'),slots=$$('[data-slot]');
+const moveR=vh=>{
+  const S=slots.map(s=>({r:s.getBoundingClientRect(),s})).filter(o=>o.r.width>0);
+  if(!S.length){trav.style.opacity=0;return}
+  const mid=vh*.5,c=S.map(o=>o.r.top+o.r.height/2);
+  let i=-1;for(let k=0;k<S.length;k++)if(c[k]<=mid)i=k;
+  let a=S[Math.max(i,0)],b=a,t=0;
+  if(i>=0&&i<S.length-1){b=S[i+1];t=ease(clamp((mid-c[i])/Math.max(1,c[i+1]-c[i])))}
+  const v=(o,k,d)=>+(o.s.dataset[k]??d);
+  const mid2=Math.sin(t*Math.PI); // a meio da viagem o R fica mais pequeno e mais transparente
+  const w0=lerp(a.r.width,b.r.width,t),w=w0*(1-mid2*.35),x=lerp(a.r.left,b.r.left,t)+(w0-w)/2,y=lerp(a.r.top,b.r.top,t)+(w0-w)/2;
+  const rot=lerp(v(a,'rot',0),v(b,'rot',0),t)+(calm?0:Math.sin(t*Math.PI)*24);
+  const sp=lerp(v(a,'sp',0),v(b,'sp',0),t)+(calm?0:Math.sin(t*Math.PI)*.5);
+  trav.style.width=trav.style.height=w+'px';
+  trav.style.transform=`translate3d(${x}px,${y}px,0) rotate(${rot}deg)`;
+  trav.style.opacity=lerp(v(a,'o',1),v(b,'o',1),t)*(1-mid2*.75);
+  trav.style.setProperty('--sp',sp.toFixed(3));
+};
 
-const heroR=$('.hero .hr3d'),pil=$('[data-pillars]'),pli=pil?[...pil.querySelectorAll('li')]:[];
+const hsc=$$('.hsc'),tagS=$$('[data-tags]'),opn=$$('[data-open]');
+const pil=$('[data-pillars]'),pli=pil?[...pil.querySelectorAll('.pilt li')]:[];
+const wide=matchMedia('(min-width: 801px)');
 let tick=false;
 const frame=()=>{
   tick=false;
   const vh=innerHeight;
-  hd.classList.toggle('sc',scrollY>8);
   // cor do cabeçalho conforme a faixa que está por baixo
-  const under=document.elementsFromPoint(innerWidth/2,38).find(el=>!el.closest('.hd')&&el.closest('.dk,.lt'));
+  const under=document.elementsFromPoint(innerWidth/2,42).find(el=>!el.closest('.hd,.ov')&&el.closest('.dk,.lt'));
+  hd.classList.toggle('sc',scrollY>10);
   if(under)hd.dataset.tone=under.closest('.dk,.lt').classList.contains('lt')?'lt':'dk';
-  if(calm)return;
-  if(heroR)heroR.style.setProperty('--sp',clamp(scrollY/vh*.9).toFixed(3));
+  if(trav)moveR(vh);
+  for(const s of hsc){
+    const tr=s.querySelector('.track');
+    if(!wide.matches){tr.style.transform='';continue}
+    const r=s.getBoundingClientRect(),k=clamp(-r.top/(r.height-vh));
+    tr.style.transform=`translate3d(${-k*(tr.scrollWidth-innerWidth)}px,0,0)`;
+  }
+  for(const s of tagS){
+    const r=s.getBoundingClientRect(),li=s.querySelectorAll('li'),k=clamp(-r.top/(r.height-vh)*1.4+.12);
+    const n=Math.ceil(k*li.length);li.forEach((l,i)=>l.classList.toggle('on',i<n));
+  }
+  for(const f of opn){const r=f.getBoundingClientRect();f.style.setProperty('--k',clamp((vh-r.top)/(vh*.85)).toFixed(3))}
   for(const p of rtx){
-    const r=p.getBoundingClientRect(),k=clamp((vh*.92-r.top)/(r.height+vh*.12));
+    const r=p.getBoundingClientRect(),k=clamp((vh*.9-r.top)/(r.height+vh*.2));
     const n=Math.round(k*p._w.length);p._w.forEach((w,i)=>w.classList.toggle('on',i<n));
   }
   if(pil){
@@ -61,8 +105,10 @@ const frame=()=>{
     if(pil.dataset.on!=String(on)){pil.dataset.on=on;pli.forEach((li,i)=>li.classList.toggle('on',i===on))}
   }
 };
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener('resize',frame);
+const ask=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',ask);
+addEventListener('load',ask);
 frame();
 
 // Soluções: recomenda o produto ou serviço conforme as necessidades marcadas
@@ -93,19 +139,19 @@ if(pick){
 // Contacto: prepara a mensagem e abre o WhatsApp
 const form=$('#cf');
 if(form){
-  const subj=$('#assunto'),map={fiscora:'Fiscora',cloudhost:'CloudHost',software:'Desenvolvimento de software',consultoria:'Consultoria',parcerias:'Parcerias'};
-  const sync=()=>{const v=map[location.hash.slice(1)];if(v)subj.value=v};
+  const map={fiscora:'Fiscora',cloudhost:'CloudHost',software:'Desenvolvimento de software',consultoria:'Consultoria',parcerias:'Parcerias'};
+  const sync=()=>{const v=map[location.hash.slice(1)];if(v){const b=form.querySelector(`input[name=assunto][value="${v}"]`);if(b)b.checked=true}};
   sync();
   addEventListener('hashchange',sync);
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const n=$('#nome'),x=$('#msg'),er=$('#err'),bad=!n.value.trim()?n:!x.value.trim()?x:null;
+    const n=$('#nome'),x=$('#msg'),er=$('#err'),bad=!x.value.trim()?x:!n.value.trim()?n:null;
     n.removeAttribute('aria-invalid');
     x.removeAttribute('aria-invalid');
     if(bad){er.textContent=bad===n?'Escreva o seu nome.':'Escreva a sua mensagem.';er.hidden=false;bad.setAttribute('aria-invalid','true');bad.focus();return}
     er.hidden=true;
-    const emp=$('#empresa').value.trim();
-    location.href=WA+encodeURIComponent('Olá! Sou '+n.value.trim()+(emp?', da empresa '+emp:'')+'.\nAssunto: '+subj.value+'\n\n'+x.value.trim());
+    const emp=$('#empresa').value.trim(),as=[...form.querySelectorAll('input[name=assunto]:checked')].map(i=>i.value);
+    location.href=WA+encodeURIComponent('Olá! Sou '+n.value.trim()+(emp?', da empresa '+emp:'')+'.'+(as.length?'\nAssunto: '+as.join(', '):'')+'\n\n'+x.value.trim());
   });
 }
 }
