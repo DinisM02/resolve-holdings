@@ -147,7 +147,8 @@ img{max-width:100%;height:auto;display:block}
 .ht h1{max-width:15ch}
 .ht .lead{margin-top:26px}
 .hs{display:grid}
-.hero.fis{--a1:rgba(236,0,65,.55);--a2:rgba(255,90,31,.45);--a3:#1a0610;--b:#0b0709}
+/* Fiscora: carmim e amarelo-giz, as cores do site do produto */
+.hero.fis{--a1:rgba(236,0,65,.6);--a2:rgba(242,194,48,.42);--a3:#22080f;--b:#120b09}
 .hero.chh{--a1:rgba(255,77,28,.6);--a2:rgba(61,107,255,.55);--a3:#2a1406;--b:#120a06}
 .hero.jfh{--a1:rgba(42,111,106,.8);--a2:rgba(232,196,99,.42);--a3:#0b2629;--b:#061719}
 .hshot{position:relative;perspective:1600px}
@@ -315,6 +316,8 @@ img{max-width:100%;height:auto;display:block}
 .shi{background:linear-gradient(160deg,#eef3f1,#dfe8e4);border:1px solid var(--line);padding:clamp(14px,2.4vw,32px);display:grid;gap:12px}
 .shi img{width:100%;height:auto;box-shadow:0 18px 40px -18px rgba(6,23,25,.45)}
 .shi .cr{box-shadow:0 8px 20px -10px rgba(6,23,25,.4)}
+.shw.fiscora .shi{background:linear-gradient(160deg,#f6eedd,#e8dab8)}
+.shw.fiscora .shi img{box-shadow:0 18px 40px -18px rgba(28,20,14,.5)}
 /* painel da página inicial com o produto sobre o brilho */
 .jfa{position:relative}
 .pv .jfa{--a1:rgba(42,111,106,.85);--a2:rgba(232,196,99,.4);--a3:#0b2629;--b:#061719}

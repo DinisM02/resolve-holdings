@@ -203,7 +203,13 @@ const usos=[
 ['entregas','Negócios com entregas','Estafetas, zonas de entrega e acerto de contas no fim do turno.']];
 const usoCards=href=>`<div class="usos">${usos.map(([k,t,d])=>`<a class="uso rv" href="${href}">${ph(k)}<h3>${t}</h3><p>${d}</p></a>`).join('')}</div>`;
 
-const MODS=[['Facturação','Facturas, vendas a dinheiro, notas de crédito e fiados, com IVA e descontos.'],['Vendas e POS','Caixa, vendas rápidas ao balcão e fundo de caixa.'],['Restaurante','Mesas, comandas, cozinha e take-away.'],['Pedidos e menu digital','Pedidos por WhatsApp ou código QR, com o estado de cada um.'],['Estafetas e entregas','Atribuição de entregas, zonas e acerto de contas com estafetas.'],['Stock e catálogo','Inventário, compras, lotes, contagens, quebras, lojas e transferências, combos, cupões e promoções.'],['Clientes e CRM','Clientes ligados à facturação, com histórico e métricas.'],['Fecho e tesouraria','Fundo de caixa, fecho diário e mensal e relatório de turno.'],['Relatórios e auditoria','Relatórios mensais e anuais e registo de quem fez o quê.'],['Folha de pagamento','Funcionários, salários e pagamentos da equipa.'],['Dashboard','Facturação, cobrança e actividade da equipa em tempo real.'],['Configurações','Dados da empresa, logótipo, moeda e métodos de pagamento.']];
+const MODS=[['Facturação','Facturas, vendas a dinheiro, notas de crédito e fiados, com IVA e descontos.'],['Vendas e POS','Caixa, vendas rápidas ao balcão e fundo de caixa.'],['Restaurante','Mesas, comandas, cozinha e take-away.'],['Pedidos e menu digital','Pedidos por WhatsApp ou código QR, com o estado de cada um.'],['Estafetas e entregas','Atribuição de entregas, zonas e acerto de contas com estafetas.'],['Stock e catálogo','Inventário, compras, lotes, contagens, quebras, lojas e transferências, combos, cupões e promoções.'],['Clientes e CRM','Clientes ligados à facturação, com visão 360°, histórico e métricas.'],['Fecho e tesouraria','Fundo de caixa, fecho diário e mensal e relatório de turno.'],['Relatórios e auditoria','Relatórios mensais e anuais, análises avançadas e registo de quem fez o quê.'],['Folha de pagamento','Funcionários, salários e pagamentos da equipa.'],['Dashboard','Facturação, cobrança e actividade da equipa em tempo real.'],['Configurações','Dados da empresa, logótipo, moeda e métodos de pagamento.']];
+// Fiscora: ecrãs reais da aplicação, com a loja de demonstração do site do produto (Dezembro de 2026).
+// O do dashboard é um fotograma do vídeo do site, cortado acima do gráfico.
+const FZF=[
+['Caixa','Venda rápida, sem burocracia.','Procure o artigo ou leia o código de barras, junte-o ao carrinho e escolha como o cliente paga. A venda fica registada como venda a dinheiro ou como factura.',['Código de barras','Dinheiro, M-Pesa ou e-Mola','Pagamento misto','Venda a fiado'],'caixa',1440,900,'Caixa da Fiscora com artigos, carrinho e meios de pagamento'],
+['Stock','Cada venda actualiza o stock.','O catálogo mostra o código, o preço e a quantidade de cada artigo. Importe a lista de artigos, carregue as fotografias de uma vez, crie combos e acerte o stock depois de uma contagem.',['Importar artigos','Fotos em massa','Combos','Acerto de stock'],'stock',1440,900,'Gestão de stock da Fiscora com o catálogo de artigos, preços e quantidades'],
+['Dashboard','Quanto entrou e quanto falta cobrar.','O dashboard junta o total recebido, o valor por cobrar, as facturas emitidas, os artigos abaixo do stock mínimo e a receita e o lucro do mês.',['Total recebido','A cobrar','Stock crítico','Receita do mês'],'dashboard',1280,556,'Dashboard da Fiscora com o total recebido, o valor a cobrar e o stock crítico']];
 const VPS=[['Starter',4,8,100,13],['Plus',6,12,200,18],['Business',8,24,300,32],['Pro',12,48,400,52],['Advanced',16,64,500,72],['Elite',18,96,600,92]];
 // JurisFlow: textos e ecrãs do site do produto (Dezembro de 2026)
 const JFF=[
@@ -223,10 +229,10 @@ const JFQ=[
 ['Posso experimentar antes de assinar?','Sim. Depois da demonstração, configuramos um período de experiência para a equipa usar a plataforma no trabalho real.'],
 ['E se quiser deixar de usar?','Pode exportar todos os dados do escritório a qualquer momento. A informação é sua.'],
 ['Funciona para escritórios pequenos?','Sim. Serve tanto um advogado em prática individual como uma sociedade com vários sócios, advogados e pessoal administrativo.']];
-// Ecrãs reais do produto, em moldura, alternando de lado
-const feats=a=>`<div class="shw">${a.map(([eb,h,p,chips,k,w,hh,alt],i)=>`
+// Ecrãs reais do produto, em moldura, alternando de lado. dir é a pasta em img/ e a classe da moldura.
+const feats=(a,dir='jurisflow')=>`<div class="shw ${dir}">${a.map(([eb,h,p,chips,k,w,hh,alt],i)=>`
 <article class="shr rv"><div class="sht"><p class="eb">${String(i+1).padStart(2,'0')} · ${eb}</p><h3>${h}</h3><p>${p}</p><ul class="chips">${chips.map(c=>`<li>${c}</li>`).join('')}</ul></div>
-<figure class="shi">${k==='nota-horas'?'<img class="cr" src="img/jurisflow/cronometro.webp" width="1100" height="132" alt="Cronómetro activo no topo da aplicação" loading="lazy">':''}<img src="img/jurisflow/${k}.webp" width="${w}" height="${hh}" alt="${alt}" loading="lazy"></figure></article>`).join('')}
+<figure class="shi">${k==='nota-horas'?'<img class="cr" src="img/jurisflow/cronometro.webp" width="1100" height="132" alt="Cronómetro activo no topo da aplicação" loading="lazy">':''}<img src="img/${dir}/${k}.webp" width="${w}" height="${hh}" alt="${alt}" loading="lazy"></figure></article>`).join('')}
 </div>`;
 // Painel da página inicial: o painel do JurisFlow e o telemóvel, sobre o brilho da marca
 const jfArt='<span class="art aur jfa"><img class="d" src="img/jurisflow/painel.webp" width="1440" height="900" alt="" loading="lazy"><img class="m" src="img/jurisflow/telemovel.webp" width="480" height="1039" alt="" loading="lazy"></span>';
@@ -298,19 +304,23 @@ ${head('Trabalho feito','Feito por nós','A Fiscora, a CloudHost e o JurisFlow s
 ${close('Conte-nos o que quer construir.','Basta uma ideia geral. As perguntas fazemos nós.',go('contacto.html#software','Enviar mensagem','lg'))}`},
 
 {file:'fiscora.html',name:'Fiscora',title:'Fiscora: facturação, vendas e entregas | Resolve Holdings',desc:'Facturação com IVA para Moçambique, com vendas ao balcão, restaurante, stock, entregas com estafetas e folha de pagamento. Tem plano gratuito.',kw:'Fiscora, software de facturação Moçambique, facturas com IVA, POS Moçambique, sistema para restaurante, gestão de stock, entregas estafetas, folha de pagamento, meticais',
-ld:[{'@type':'SoftwareApplication',name:'Fiscora',url:'https://fiscora.cloud',applicationCategory:'BusinessApplication',operatingSystem:'Web',inLanguage:'pt',publisher:{'@id':SITE+'#org'},description:'Facturação, vendas, restaurante, stock, entregas e folha de pagamento para empresas moçambicanas.',featureList:MODS.map(m=>m[0]).join(', '),offers:[['Gratuito',0],['Premium',1250],['Enterprise',15000]].map(([n,p])=>({'@type':'Offer',name:n,price:p,priceCurrency:'MZN',url:'https://fiscora.cloud'}))}],body:`
+ld:[{'@type':'SoftwareApplication',name:'Fiscora',url:'https://fiscora.cloud',applicationCategory:'BusinessApplication',operatingSystem:'Web',inLanguage:'pt',publisher:{'@id':SITE+'#org'},description:'Facturação, vendas, restaurante, stock, entregas e folha de pagamento para empresas moçambicanas.',featureList:MODS.map(m=>m[0]).join(', '),screenshot:FZF.map(f=>SITE+'img/fiscora/'+f[4]+'.webp'),offers:[['Gratuito',0],['Premium',1250],['Enterprise',15000]].map(([n,p])=>({'@type':'Offer',name:n,price:p,priceCurrency:'MZN',url:'https://fiscora.cloud'}))}],body:`
 ${hero('Produto · fiscora.cloud','Fiscora: facturação, vendas e entregas','Facture, venda ao balcão ou no restaurante, controle o stock, faça entregas com estafetas e acompanhe cobranças numa só plataforma.',go('https://fiscora.cloud','Começar gratuitamente','lg')+'<a class="lnk" href="contacto.html#fiscora">Pedir demonstração</a>',`<div class="hshot">${SHF}${slot('corner',-10,.1)}</div>`,'fis')}
 ${reveal('Do balcão à entrega, a Fiscora regista cada venda com <em>IVA</em>, actualiza o stock e mostra quem ainda tem contas por pagar.')}
-<section class="sect lt" id="modulos"><div class="in">
+<section class="sect lt" id="por-dentro"><div class="in">${stop('top')}
+${head('A aplicação','A Fiscora por dentro','Uma venda no caixa, o stock que se actualiza e o dinheiro no dashboard. São ecrãs reais da aplicação, com os dados de uma loja de demonstração.')}
+${feats(FZF,'fiscora')}
+</div></section>
+<section class="sect lt soft" id="modulos"><div class="in">
 ${head('Módulos','O que a Fiscora faz','Os módulos disponíveis dependem do plano.')}
 ${grid(MODS,'c3')}
 </div></section>
-<section class="sect lt soft" id="para-quem"><div class="in">
+<section class="sect lt" id="para-quem"><div class="in">
 ${head('Para quem','Do balcão à entrega')}
 ${usoCards('https://fiscora.cloud')}
-</div></section>
+${stop('bot')}</div></section>
 ${story('Da conta à cobrança em três passos.','Configure a empresa com os dados fiscais e o logótipo. Emita a factura com cliente, itens, IVA e descontos. Envie em PDF ou por email e acompanhe o pagamento.','loja')}
-<section class="sect lt" id="planos"><div class="in">
+<section class="sect lt" id="planos"><div class="in">${stop('top')}
 ${head('Planos','Preços em meticais')}
 <div class="plans">
 <div class="plan rv"><h3>Gratuito</h3><p class="pr">0 <small>MTn/mês</small></p><ul><li>5 facturas por mês</li><li>1 utilizador</li><li>100 MB de armazenamento</li><li>Módulo de facturação</li></ul></div>
@@ -318,7 +328,7 @@ ${head('Planos','Preços em meticais')}
 <div class="plan rv"><h3>Enterprise</h3><p class="pr">15.000 <small>MTn/mês</small></p><ul><li>Todos os módulos</li><li>CRM e dashboards</li><li>100 GB de armazenamento</li><li>Acesso à API</li><li>Relatórios avançados e suporte prioritário</li></ul></div>
 </div>
 <p class="note">Preços publicados em fiscora.cloud em Dezembro de 2026. Confirme no site antes de aderir.</p>
-</div></section>${close('Experimente com as suas próprias facturas.','O plano gratuito permite emitir 5 facturas por mês.',go('https://fiscora.cloud','Abrir fiscora.cloud','lg')+'<a class="lnk" href="contacto.html#fiscora">Tirar dúvidas</a>')}`},
+${stop('bot')}</div></section>${close('Experimente com as suas próprias facturas.','O plano gratuito permite emitir 5 facturas por mês.',go('https://fiscora.cloud','Abrir fiscora.cloud','lg')+'<a class="lnk" href="contacto.html#fiscora">Tirar dúvidas</a>')}`},
 
 {file:'cloudhost.html',name:'CloudHost',title:'CloudHost: VPS e domínios pagos em metical | Resolve Holdings',desc:'Servidores VPS desde 13 dólares por mês, domínios e certificados SSL, pagos em metical por M-Pesa ou e-Mola, com suporte em português.',kw:'CloudHost, VPS Moçambique, servidor VPS M-Pesa, registar domínio Moçambique, alojamento Moçambique, certificado SSL, servidor Ubuntu, e-Mola',
 ld:[{'@type':'Service',name:'CloudHost: servidores VPS',url:'https://cloudhosthere.com',serviceType:'Alojamento em servidores VPS',provider:{'@id':SITE+'#org'},areaServed:{'@type':'Country',name:'Moçambique'},offers:{'@type':'AggregateOffer',priceCurrency:'USD',lowPrice:13,highPrice:92,offerCount:6,offers:VPS.map(r=>({'@type':'Offer',name:'VPS '+r[0],price:r[4],priceCurrency:'USD'}))}}],body:`
